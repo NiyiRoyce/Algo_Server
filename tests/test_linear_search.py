@@ -1,6 +1,6 @@
 import pytest
 from typing import List, Tuple
-from algorithms.linear_search import linear_search  # Adjust the import path accordingly
+from algorithms.linear_search import linear_search
 
 
 @pytest.mark.parametrize(

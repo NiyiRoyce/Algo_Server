@@ -1,6 +1,6 @@
 import pytest
 from typing import Tuple, List
-from algorithms.kmp import kmp_search  # Adjust import path accordingly
+from algorithms.kmp import kmp_search
 
 
 @pytest.mark.parametrize(

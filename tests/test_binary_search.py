@@ -1,6 +1,6 @@
 import pytest
 from typing import Tuple, Optional
-from algorithms.binary_search import binary_search  # Adjust import path accordingly
+from algorithms.binary_search import binary_search
 
 
 @pytest.mark.parametrize(
