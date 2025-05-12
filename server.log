@@ -1,0 +1,28 @@
+2025-05-07 14:35:41,797 - INFO - Starting server...
+2025-05-12 10:12:33,265 - DEBUG - Loaded algorithm: basic
+2025-05-12 10:12:33,287 - DEBUG - Loaded algorithm: compress
+2025-05-12 10:12:33,490 - DEBUG - Loaded algorithm: encrypt
+2025-05-12 10:12:33,493 - DEBUG - Loaded algorithm: parallel
+2025-05-12 10:12:33,495 - DEBUG - Loaded algorithm: streams
+2025-05-12 10:12:33,498 - DEBUG - Loaded algorithm: utils
+2025-05-12 10:12:33,506 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-12 10:13:03,313 - INFO - Server interrupted. Shutting down...
+2025-05-12 10:13:03,314 - INFO - Server shut down.
+2025-05-12 16:22:03,929 - DEBUG - Loaded algorithm: binary_search
+2025-05-12 16:22:04,000 - DEBUG - Loaded algorithm: hash_table
+2025-05-12 16:22:04,069 - DEBUG - Loaded algorithm: kmp
+2025-05-12 16:22:04,124 - DEBUG - Loaded algorithm: linear_search
+2025-05-12 16:22:04,213 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-12 16:22:04,220 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-12 16:25:29,321 - DEBUG - 2025-05-12 16:25:29 | Query: 'admin' | IP: 127.0.0.1 | Duration: 14.708 ms | Found: False
+2025-05-12 16:29:08,234 - DEBUG - 2025-05-12 16:29:08 | Query: 'admin' | IP: 127.0.0.1 | Duration: 13.998 ms | Found: False
+2025-05-12 17:12:33,028 - DEBUG - Loaded algorithm: binary_search
+2025-05-12 17:12:33,034 - DEBUG - Loaded algorithm: hash_table
+2025-05-12 17:12:33,037 - DEBUG - Loaded algorithm: kmp
+2025-05-12 17:12:33,039 - DEBUG - Loaded algorithm: linear_search
+2025-05-12 17:12:33,043 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-12 17:12:33,045 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-12 17:12:51,557 - DEBUG - 2025-05-12 17:12:51 | Query: 'testy' | IP: 127.0.0.1 | Duration: 1.630 ms | Found: False
+2025-05-12 17:13:47,007 - DEBUG - 2025-05-12 17:13:47 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 0.631 ms | Found: False
+2025-05-12 17:14:38,657 - INFO - Server interrupted. Shutting down...
+2025-05-12 17:14:38,657 - INFO - Server shut down.

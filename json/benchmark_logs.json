@@ -1,0 +1,62 @@
+[
+    {
+        "mode": "binary_search",
+        "start_timestamp": 1747066384.772111,
+        "end_timestamp": 1747066384.7741125,
+        "duration_sec": 0.002,
+        "original_size_bytes": 6,
+        "result_size_bytes": 2,
+        "result": [
+            false,
+            null
+        ]
+    },
+    {
+        "mode": "hash_table_search",
+        "start_timestamp": 1747066384.7741125,
+        "end_timestamp": 1747066384.7751145,
+        "duration_sec": 0.001,
+        "original_size_bytes": 6,
+        "result_size_bytes": 2,
+        "result": [
+            false,
+            []
+        ]
+    },
+    {
+        "mode": "kmp_search",
+        "start_timestamp": 1747066384.7751145,
+        "end_timestamp": 1747066384.7761142,
+        "duration_sec": 0.001,
+        "original_size_bytes": 6,
+        "result_size_bytes": 2,
+        "result": [
+            false,
+            []
+        ]
+    },
+    {
+        "mode": "linear_search",
+        "start_timestamp": 1747066384.7761142,
+        "end_timestamp": 1747066384.7771142,
+        "duration_sec": 0.001,
+        "original_size_bytes": 6,
+        "result_size_bytes": 2,
+        "result": [
+            false,
+            []
+        ]
+    },
+    {
+        "mode": "rabin_karp",
+        "start_timestamp": 1747066384.7771142,
+        "end_timestamp": 1747066384.7791176,
+        "duration_sec": 0.002,
+        "original_size_bytes": 6,
+        "result_size_bytes": 2,
+        "result": [
+            false,
+            []
+        ]
+    }
+]
