@@ -1,5 +1,11 @@
+import sys
+import os
 import unittest
+import re
 from typing import Tuple, List
+
+# Add the root directory to sys.path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 
 def rabin_karp(
@@ -20,16 +26,20 @@ def rabin_karp(
     Returns:
         Tuple[bool, List[int]]: A tuple of (found: bool, match_indices: List[int]).
     """
-    import re
+    if len(search_string) == 0:
+        return False, []  # Return False for an empty search string
 
     if len(search_string) > len(text):
         return False, []
 
+    # Normalize both text and search_string based on case sensitivity
     if not case_sensitive:
         text = text.lower()
         search_string = search_string.lower()
 
+    # Normalize whitespace (strip leading/trailing and reduce multiple spaces)
     search_string = re.sub(r'\s+', ' ', search_string.strip())
+    text = re.sub(r'\s+', ' ', text.strip())  # Normalize the text as well
 
     if whole_word:
         pattern = r'\b' + re.escape(search_string) + r'\b'

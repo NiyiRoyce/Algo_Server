@@ -33,3 +33,12 @@
 2025-05-12 20:27:22,682 - DEBUG - Loaded algorithm: rabin_karp
 2025-05-12 20:27:22,692 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
 2025-05-12 20:27:48,354 - DEBUG - 2025-05-12 20:27:48 | Query: 'ire' | IP: 127.0.0.1 | Duration: 1.686 ms | Found: False
+2025-05-12 21:43:08,148 - DEBUG - Loaded algorithm: binary_search
+2025-05-12 21:43:08,153 - DEBUG - Loaded algorithm: hash_table
+2025-05-12 21:43:08,156 - DEBUG - Loaded algorithm: kmp
+2025-05-12 21:43:08,159 - DEBUG - Loaded algorithm: linear_search
+2025-05-12 21:43:08,164 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-12 21:43:08,167 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-12 21:43:37,777 - DEBUG - 2025-05-12 21:43:37 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 4.730 ms | Found: False
+2025-05-12 21:49:02,028 - INFO - Server interrupted. Shutting down...
+2025-05-12 21:49:02,051 - INFO - Server shut down.

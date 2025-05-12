@@ -1,7 +1,17 @@
+import sys
+import os
+# Add the root directory to sys.path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from benchmark import benchmark_mode, run_all_benchmarks, load_config
 import pytest
 from unittest.mock import patch, Mock, ANY
 from benchmark import benchmark_mode, run_all_benchmarks, load_config
-from benchmark import linear_search, binary_search, kmp_search, hash_table_search, rabin_karp
+from algorithms.linear_search import linear_search
+from algorithms.binary_search import binary_search
+from algorithms.kmp import kmp_search
+from algorithms.hash_table import hash_table_search
+from algorithms.rabin_karp import rabin_karp
 
 # ----------------------
 # Fixture: Mock load_config properly

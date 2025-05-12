@@ -1,8 +1,8 @@
 [
     {
         "mode": "binary_search",
-        "start_timestamp": 1747066384.772111,
-        "end_timestamp": 1747066384.7741125,
+        "start_timestamp": 1747082974.4714253,
+        "end_timestamp": 1747082974.473426,
         "duration_sec": 0.002,
         "original_size_bytes": 6,
         "result_size_bytes": 2,
@@ -13,8 +13,8 @@
     },
     {
         "mode": "hash_table_search",
-        "start_timestamp": 1747066384.7741125,
-        "end_timestamp": 1747066384.7751145,
+        "start_timestamp": 1747082974.4744296,
+        "end_timestamp": 1747082974.4754255,
         "duration_sec": 0.001,
         "original_size_bytes": 6,
         "result_size_bytes": 2,
@@ -25,9 +25,9 @@
     },
     {
         "mode": "kmp_search",
-        "start_timestamp": 1747066384.7751145,
-        "end_timestamp": 1747066384.7761142,
-        "duration_sec": 0.001,
+        "start_timestamp": 1747082974.4754255,
+        "end_timestamp": 1747082974.4754255,
+        "duration_sec": 0.0,
         "original_size_bytes": 6,
         "result_size_bytes": 2,
         "result": [
@@ -37,9 +37,9 @@
     },
     {
         "mode": "linear_search",
-        "start_timestamp": 1747066384.7761142,
-        "end_timestamp": 1747066384.7771142,
-        "duration_sec": 0.001,
+        "start_timestamp": 1747082974.4764254,
+        "end_timestamp": 1747082974.4764254,
+        "duration_sec": 0.0,
         "original_size_bytes": 6,
         "result_size_bytes": 2,
         "result": [
@@ -49,9 +49,9 @@
     },
     {
         "mode": "rabin_karp",
-        "start_timestamp": 1747066384.7771142,
-        "end_timestamp": 1747066384.7791176,
-        "duration_sec": 0.002,
+        "start_timestamp": 1747082974.4764254,
+        "end_timestamp": 1747082974.477425,
+        "duration_sec": 0.001,
         "original_size_bytes": 6,
         "result_size_bytes": 2,
         "result": [

@@ -1,6 +1,10 @@
+import sys
+import os
+# Add the root directory to sys.path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import pytest
 from typing import Tuple, Optional
-from algorithms.binary_search import binary_search
+from  algorithms.binary_search import binary_search
 
 
 @pytest.mark.parametrize(
