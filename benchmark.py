@@ -2,7 +2,6 @@ import time
 import json
 from pathlib import Path
 import configparser
-import random
 
 # Import necessary search algorithms from the 'algorithms' module
 from algorithms.binary_search import binary_search

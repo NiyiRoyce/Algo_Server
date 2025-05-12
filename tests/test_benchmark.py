@@ -1,4 +1,3 @@
-import json
 import pytest
 from unittest.mock import patch, Mock, ANY
 from benchmark import benchmark_mode, run_all_benchmarks, load_config
