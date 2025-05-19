@@ -3,16 +3,16 @@ import ssl
 import threading
 import time
 import logging
-import importlib.util
-import os
 from pathlib import Path
-from typing import Optional, Set, Tuple
+from typing import Optional, Tuple
 from configparser import ConfigParser
 from socketserver import ThreadingMixIn, TCPServer, BaseRequestHandler
 
+# Import your search algorithm
+from algorithms.binary_search import binary_search
+
 # === Configuration ===
 CONFIG_PATH = Path("config.ini")
-ALGORITHMS_DIR = Path("algorithms")
 MAX_PAYLOAD_SIZE = 1024
 LOG_FILE = Path("server.log")
 
@@ -30,7 +30,7 @@ def clean_string(s: str) -> str:
     """
     Removes surrounding quotes and trims leading/trailing spaces from the string.
     """
-    return s.strip().strip('"\'')
+    return s.strip().strip('"\'')  # trim quotes and spaces
 
 def load_config(config_file: str = "config.ini") -> Tuple[Path, bool, bool, Optional[str], Optional[str], str, int]:
     config = ConfigParser()
@@ -50,37 +50,23 @@ def load_config(config_file: str = "config.ini") -> Tuple[Path, bool, bool, Opti
 
     return Path(file_path), reread, ssl_enabled, certfile, keyfile, host, port
 
-def load_file_lines(path: Path) -> Set[str]:
+def load_file_text(path: Path) -> str:
     """
-    Loads file lines into a set, cleaning them (strip quotes, whitespace).
+    Loads the entire file content as a string.
     """
     if not path.exists():
         logging.error(f"File not found: {path}")
-        return set()
+        return ""
     
     try:
         with path.open("r", encoding="utf-8", errors="ignore") as f:
-            # Normalize lines by cleaning them
-            return {clean_string(line).lower() for line in f if line.strip()}
+            return f.read()
     except Exception as e:
         logging.error(f"Error reading file {path}: {e}")
-        return set()
-
-def load_algorithms() -> None:
-    if not ALGORITHMS_DIR.exists():
-        logging.debug(f"Algorithms directory {ALGORITHMS_DIR} does not exist. Skipping.")
-        return
-
-    for module_name in os.listdir(ALGORITHMS_DIR):
-        if module_name.endswith(".py") and module_name != "__init__.py":
-            module_path = ALGORITHMS_DIR / module_name
-            spec = importlib.util.spec_from_file_location(module_name[:-3], module_path)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            logging.debug(f"Loaded algorithm: {module_name[:-3]}")
+        return ""
 
 class SearchHandler(BaseRequestHandler):
-    file_lines_cache: Set[str] = set()
+    file_text_cache: str = ""
     file_path: Optional[Path] = None
     reread: bool = True
     lock = threading.Lock()
@@ -93,9 +79,6 @@ class SearchHandler(BaseRequestHandler):
 
         try:
             self.request.settimeout(15.0)
-            logging.debug(f"Waiting for up to {MAX_PAYLOAD_SIZE} bytes from {client_ip}")
-
-            # Read data (plus one extra byte to check for overflow)
             data = self.request.recv(MAX_PAYLOAD_SIZE + 1)
 
             if len(data) > MAX_PAYLOAD_SIZE:
@@ -109,31 +92,30 @@ class SearchHandler(BaseRequestHandler):
                 return
 
             query = data.decode("utf-8", errors="ignore").strip()
-            logging.debug(f"Decoded query from {client_ip}: '{query}'")
-
             if not query:
                 logging.warning(f"Empty query from {client_ip}")
                 self.request.sendall(b"STRING NOT FOUND\n")
                 return
 
-            # Normalize the query before processing
             query = clean_string(query).lower()
             logging.debug(f"Normalized query: '{query}'")
 
             if self.reread:
-                lines = load_file_lines(self.file_path)
-                logging.debug(f"Loaded {len(lines)} lines from file")
+                text = load_file_text(self.file_path)
+                logging.debug(f"Re-read file for query from {client_ip}")
             else:
                 with self.lock:
-                    lines = self.file_lines_cache
+                    text = self.file_text_cache
 
-            found = query in lines
+            found, _ = binary_search(
+                text=text,
+                search_string=query,
+                case_sensitive=False,  # Optionally make this configurable
+                whole_word=False       # Optionally make this configurable
+            )
+
             response = b"STRING EXISTS\n" if found else b"STRING NOT FOUND\n"
             self.request.sendall(response)
-
-            for algorithm in globals().values():
-                if callable(getattr(algorithm, "run", None)):
-                    algorithm.run(query)
 
             duration_ms = (time.perf_counter() - start_time) * 1000
             logging.debug(
@@ -178,10 +160,8 @@ def run_server():
 
     if not reread:
         logging.debug("Preloading file into memory...")
-        SearchHandler.file_lines_cache = load_file_lines(file_path)
-        logging.debug(f"Loaded {len(SearchHandler.file_lines_cache)} lines from file")
-
-    load_algorithms()
+        SearchHandler.file_text_cache = load_file_text(file_path)
+        logging.debug("File preloaded into memory")
 
     server = ThreadedTCPServer((host, port), SearchHandler)
 

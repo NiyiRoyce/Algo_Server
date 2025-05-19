@@ -411,3 +411,34 @@
 2025-05-19 17:03:55,457 - DEBUG - Normalized query: 'high'
 2025-05-19 17:03:55,783 - DEBUG - Loaded 199979 lines from file
 2025-05-19 17:03:55,783 - DEBUG - 2025-05-19 17:03:55 | Query: 'high' | IP: 127.0.0.1 | Duration: 337.022 ms | Found: False
+2025-05-19 17:32:54,290 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 17:32:54,290 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 17:32:54,305 - DEBUG - Loaded algorithm: kmp
+2025-05-19 17:32:54,307 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 17:32:54,307 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 17:32:54,345 - DEBUG - SSL enabled: Listening securely
+2025-05-19 17:32:54,348 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 17:33:15,009 - INFO - Connection from 127.0.0.1:60278
+2025-05-19 17:33:15,009 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 17:33:15,009 - DEBUG - Decoded query from 127.0.0.1: 'high'
+2025-05-19 17:33:15,017 - DEBUG - Normalized query: 'high'
+2025-05-19 17:33:15,237 - DEBUG - Loaded 199979 lines from file
+2025-05-19 17:33:15,237 - DEBUG - 2025-05-19 17:33:15 | Query: 'high' | IP: 127.0.0.1 | Duration: 240.114 ms | Found: False
+2025-05-19 17:33:28,045 - INFO - Connection from 127.0.0.1:60282
+2025-05-19 17:33:28,090 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 17:33:28,098 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 17:33:28,098 - DEBUG - Normalized query: 'niyi'
+2025-05-19 17:33:28,355 - DEBUG - Loaded 199979 lines from file
+2025-05-19 17:33:28,355 - DEBUG - 2025-05-19 17:33:28 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 321.882 ms | Found: False
+2025-05-19 17:33:51,039 - INFO - Connection from 127.0.0.1:60284
+2025-05-19 17:33:51,047 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 17:33:51,047 - DEBUG - Decoded query from 127.0.0.1: 'high'
+2025-05-19 17:33:51,047 - DEBUG - Normalized query: 'high'
+2025-05-19 17:33:51,279 - DEBUG - Loaded 199979 lines from file
+2025-05-19 17:33:51,279 - DEBUG - 2025-05-19 17:33:51 | Query: 'high' | IP: 127.0.0.1 | Duration: 242.291 ms | Found: False
+2025-05-19 21:37:32,615 - DEBUG - SSL enabled: Listening securely
+2025-05-19 21:37:32,615 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 21:37:41,505 - INFO - Connection from 127.0.0.1:50685
+2025-05-19 21:37:41,505 - DEBUG - Normalized query: 'high'
+2025-05-19 21:37:41,549 - DEBUG - Re-read file for query from 127.0.0.1
+2025-05-19 21:37:41,663 - DEBUG - 2025-05-19 21:37:41 | Query: 'high' | IP: 127.0.0.1 | Duration: 162.247 ms | Found: True
