@@ -1,50 +1,50 @@
 import re
 from typing import List, Tuple
 
-
-def linear_search(
-    text: str,
+def search_linear(
     search_string: str,
+    file_path: str,
     case_sensitive: bool = False,
-    whole_word: bool = False
+    whole_word: bool = True
 ) -> Tuple[bool, List[int]]:
     """
-    Perform a linear search for occurrences of 'search_string' within 'text'.
-    Supports both case sensitivity and whole word search.
-
-    Parameters:
-        text (str): The text to search through.
-        search_string (str): The string to search for.
-        case_sensitive (bool): If True, the search will be case-sensitive. Defaults to False.
-        whole_word (bool): If True, the search will only match whole words. Defaults to False.
-
-    Returns:
-        Tuple[bool, List[int]]: A tuple where the first element is a boolean indicating whether 
-                                 the search string was found, and the second element is a list of 
-                                 positions (indices) where the search string occurs in the text.
-
-    Example:
-        linear_search("The quick brown fox", "quick", case_sensitive=False, whole_word=True)
-        returns: (True, [4])
-
-    Edge Cases:
-        - If 'search_string' is empty, the function will return False, [].
-        - If no matches are found, the function will return False, [].
-    """
+    Performs a linear search for a string in a file.
     
-    # Normalize the text and search string based on case sensitivity
-    if not case_sensitive:
-        text = text.lower()
-        search_string = search_string.lower()
+    Parameters:
+        search_string (str): The string to search for.
+        file_path (str): Path to the file to search in.
+        case_sensitive (bool): Whether to consider case when searching.
+        whole_word (bool): Whether to match only whole words.
+        
+    Returns:
+        Tuple[bool, List[int]]: A tuple containing:
+            - bool: True if the string was found, False otherwise.
+            - List[int]: List of positions where the string was found.
+    """
+    if not search_string:
+        return (False, [])
+    
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            text = file.read()
+        
+        flags = 0 if case_sensitive else re.IGNORECASE
 
-    # If searching for whole words, use word boundaries
-    if whole_word:
-        pattern = r'\b' + re.escape(search_string) + r'\b'
-        matches = [m.start() for m in re.finditer(pattern, text)]
-    else:
-        # Regular substring search
-        matches = [i for i in range(len(text) - len(search_string) + 1)
-                   if text[i:i + len(search_string)] == search_string]
+        if whole_word:
+            pattern = r'\b' + re.escape(search_string) + r'\b'
+            matches = [m.start() for m in re.finditer(pattern, text, flags)]
+        else:
+            if not case_sensitive:
+                text_lower = text.lower()
+                search_string_lower = search_string.lower()
+                matches = [i for i in range(len(text_lower) - len(search_string) + 1)
+                           if text_lower[i:i + len(search_string)] == search_string_lower]
+            else:
+                matches = [i for i in range(len(text) - len(search_string) + 1)
+                           if text[i:i + len(search_string)] == search_string]
 
-    # Return a tuple: found status and the positions of all matches
-    return (True, matches) if matches else (False, [])
+        return (True, matches) if matches else (False, [])
+    
+    except Exception as e:
+        print(f"Error in linear search: {str(e)}")
+        return (False, [])

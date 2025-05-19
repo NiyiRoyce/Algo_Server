@@ -2,16 +2,26 @@ import time
 import json
 from pathlib import Path
 import configparser
+from typing import Any, Callable, Dict, Tuple, Union, List
 
-# Import necessary search algorithms from the 'algorithms' module
+# === Import search algorithms ===
 from algorithms.binary_search import binary_search
 from algorithms.hash_table import hash_table_search
 from algorithms.kmp import kmp_search
-from algorithms.linear_search import linear_search
+from algorithms.linear_search import search_linear
 from algorithms.rabin_karp import rabin_karp
 
-# Load configuration
-def load_config(path="config.ini"):
+# === Load config.ini ===
+def load_config(path: str = "config.ini") -> Dict[str, Any]:
+    """
+    Load the configuration from the 'config.ini' file.
+
+    Parameters:
+        path (str): The path to the config file. Defaults to "config.ini".
+    
+    Returns:
+        dict: A dictionary containing the server configuration.
+    """
     config = configparser.ConfigParser()
     config.read(path)
     return {
@@ -21,97 +31,231 @@ def load_config(path="config.ini"):
             "certfile": config.get("SERVER", "certfile"),
             "keyfile": config.get("SERVER", "keyfile"),
             "ssl_enabled": config.getboolean("SERVER", "ssl_enabled"),
-            "linuxpath": config.get("SERVER", "linuxpath")  # Read linuxpath
+            "linuxpath": config.get("SERVER", "linuxpath")  # Path to the file to search
         }
     }
 
-config = load_config()
-server_config = config["server"]
-
-# Mapping of mode names to their handler functions
-MODES = {
-    "binary_search": binary_search,
-    "hash_table_search": hash_table_search,
-    "kmp_search": kmp_search,
-    "linear_search": linear_search,
-    "rabin_karp": rabin_karp
-}
-
-# Read the source file from the config
-SOURCE_FILE = Path(server_config["linuxpath"])  # Use linuxpath from the config
-DEST_DIR = Path("json")  # JSON folder in the root directory
-LOG_FILE = DEST_DIR / "benchmark_logs.json"  # Store the JSON result file here
-
-def load_data(file_path):
+# === Normalize results ===
+def normalize_result(result: Any) -> Tuple[bool, int]:
     """
-    Utility function to load the data from a file.
-    We are reading the file line by line to search the content in algorithms.
+    Normalize the result to consistently return whether the string was found or not.
+    
+    Parameters:
+        result: The result from the search function, which could be in various formats.
+    
+    Returns:
+        Tuple[bool, int]: A tuple with:
+            - bool: indicating whether the string was found or not.
+            - int: always 0 as the size is no longer necessary.
     """
-    with open(file_path, "r") as file:
-        return file.read()  # Read the entire content of the file
+    # Handle boolean results
+    if isinstance(result, bool):
+        return result, 0
+    
+    # Handle tuple results like (True, line_number) or (True, [positions])
+    elif isinstance(result, tuple) and len(result) >= 1:
+        # Extract the boolean part (first element)
+        found = result[0]
+        
+        # If the second element is a list, check if it's non-empty
+        if len(result) > 1 and isinstance(result[1], list):
+            # If list is non-empty, string was found
+            found = bool(result[1]) if isinstance(found, bool) else found
+            
+        return found, 0
+        
+    # Handle list results or any other type
+    elif isinstance(result, list):
+        return bool(result), 0
+        
+    # Default case - result couldn't be interpreted
+    else:
+        print(f"WARNING: Unexpected result format: {type(result)}, value: {result}")
+        return False, 0
 
-def benchmark_mode(mode: str, search_func, search_string):
-    start_time = time.time()  # Start timestamp
-
-    dest_path = DEST_DIR / f"{mode}_output.txt"
-    dest_path.parent.mkdir(parents=True, exist_ok=True)
+# === Benchmark one mode ===
+def benchmark_mode(
+    mode: str,
+    search_func: Callable,
+    file_path: str,
+    search_string: str,
+    runs: int = 5
+) -> Dict[str, Any]:
+    """
+    Benchmarks a specific search function over multiple runs.
+    
+    Parameters:
+        mode (str): The name of the mode/algorithm being tested.
+        search_func (Callable): The search function to benchmark.
+        file_path (str): The file path of the file to search in.
+        search_string (str): The string to search for.
+        runs (int): The number of benchmark runs. Defaults to 5.
+    
+    Returns:
+        dict: A dictionary containing the benchmark results.
+    """
+    durations = []
+    cpu_durations = []
+    final_result = None
 
     try:
-        # Load the data from the source file (the content of the file)
-        data = load_data(SOURCE_FILE)
-
-        # Execute the search function with the correct parameters (data and search string)
-        search_result = search_func(data, search_string)
+        print(f"Running benchmark for {mode}...")
+        
+        # For functions that operate on file content
+        if mode in ["binary_search", "hash_table_search", "kmp_search", "rabin_karp"]:
+            with open(file_path, 'r', encoding="utf-8") as file:
+                file_content = file.read()
+            
+            for _ in range(runs):
+                cpu_start = time.process_time()
+                start = time.time()
+                
+                # Different parameter orders for different functions
+                if mode == "binary_search":
+                    result = search_func(file_content, search_string)
+                else:
+                    result = search_func(file_content, search_string)
+                
+                end = time.time()
+                cpu_end = time.process_time()
+                
+                durations.append(end - start)
+                cpu_durations.append(cpu_end - cpu_start)
+                final_result = result
+                
+        # Handle set_lookup separately as it needs lines as a set
+        elif mode == "set_lookup":
+            with open(file_path, 'r', encoding="utf-8") as file:
+                file_lines = set(line.strip() for line in file)
+                
+            for _ in range(runs):
+                cpu_start = time.process_time()
+                start = time.time()
+                
+                result = search_func(search_string, file_lines)
+                
+                end = time.time()
+                cpu_end = time.process_time()
+                
+                durations.append(end - start)
+                cpu_durations.append(cpu_end - cpu_start)
+                final_result = result
+                
+        # For functions that operate on file paths
+        elif mode in ["linear_search", "regex_search", "grep_search", "mmap_search"]:
+            for _ in range(runs):
+                cpu_start = time.process_time()
+                start = time.time()
+                
+                # All these functions use search_string, file_path order
+                result = search_func(search_string, file_path)
+                
+                end = time.time()
+                cpu_end = time.process_time()
+                
+                durations.append(end - start)
+                cpu_durations.append(cpu_end - cpu_start)
+                final_result = result
+                
     except Exception as e:
+        print(f"ERROR: {mode} benchmark failed: {str(e)}")
         return {
             "mode": mode,
             "error": str(e),
-            "start_timestamp": start_time,
-            "end_timestamp": time.time(),
-            "duration_sec": None,
-            "result_size_bytes": None,
-            "result": None
+            "average_duration_sec": None,
+            "average_cpu_time_sec": None,
+            "result_found": None,
+            "result_size": None
         }
 
-    end_time = time.time()  # End timestamp
-    duration = round(end_time - start_time, 4)  # Duration calculation
-
-    result_size = len(search_result) if search_result else 0  # Assuming search results return an object (e.g., list or string)
+    # Normalize the result to a consistent format
+    found, result_size = normalize_result(final_result)
+    
+    print(f"  - Result: {'Found' if found else 'Not found'}")
+    print(f"  - Raw result: {final_result}")
+    print(f"  - Average duration: {round(sum(durations) / runs, 6)} sec")
 
     return {
         "mode": mode,
-        "start_timestamp": start_time,
-        "end_timestamp": end_time,
-        "duration_sec": duration,
-        "original_size_bytes": SOURCE_FILE.stat().st_size,
-        "result_size_bytes": result_size,
-        "result": search_result
+        "average_duration_sec": round(sum(durations) / runs, 6),
+        "average_cpu_time_sec": round(sum(cpu_durations) / runs, 6),
+        "result_found": found,
+        "result_size": result_size,
+        "error": None,
+        "raw_result": str(final_result)  # Add the raw result for debugging
     }
 
-def run_all_benchmarks(search_string):
+# === Run all benchmarks ===
+def run_all_benchmarks(search_string: str) -> None:
+    """
+    Runs the benchmark for all search algorithms and saves the results to a JSON file.
+    
+    Parameters:
+        search_string (str): The string to search for.
+    """
+    config = load_config()
+    server_config = config["server"]
+    source_file = server_config["linuxpath"]
+    source_path = Path(source_file)
+    
+    # Validate file exists before proceeding
+    if not source_path.exists():
+        print(f"ERROR: File not found: {source_file}")
+        return
+        
+    file_size = source_path.stat().st_size
+    
+    try:
+        line_count = sum(1 for _ in open(source_file, encoding="utf-8"))
+    except Exception as e:
+        print(f"WARNING: Could not count lines: {e}")
+        line_count = -1
+
+    # Show file info
+    print(f"Benchmarking file: {source_file}")
+    print(f"File size: {file_size} bytes")
+    print(f"Line count: {line_count}")
+    print(f"Search term: '{search_string}'")
+    print("-" * 50)
+
+    # List of all algorithms to benchmark
+    MODES = {
+        "binary_search": binary_search,
+        "hash_table_search": hash_table_search,
+        "kmp_search": kmp_search,
+        "linear_search": search_linear,
+        "rabin_karp": rabin_karp
+    }
+
+    DEST_DIR = Path("json")
+    DEST_DIR.mkdir(parents=True, exist_ok=True)
+    LOG_FILE = DEST_DIR / "benchmark_logs.json"
+
     results = []
 
     for mode, func in MODES.items():
-        print(f"Benchmarking mode: {mode}")
-        try:
-            result = benchmark_mode(mode, func, search_string)
-            results.append(result)
-        except Exception as e:
-            results.append({
-                "mode": mode,
-                "error": str(e)
-            })
+        print(f"\nBenchmarking mode: {mode}")
+        result = benchmark_mode(mode, func, source_file, search_string)
+        result["file_size_bytes"] = file_size
+        result["line_count"] = line_count
+        results.append(result)
 
-    # Ensure the destination folder exists
-    DEST_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Save the results to the log file in the json folder
-    with open(LOG_FILE, "w") as f:
+    # Save the results to a JSON file
+    with open(LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=4)
 
     print(f"\n✅ Benchmarking complete. Results saved to {LOG_FILE}")
+    
+    # Print a summary table
+    print("\n=========== BENCHMARK SUMMARY ===========")
+    print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15}")
+    print("-" * 50)
+    for result in results:
+        found = "Yes" if result["result_found"] else "No" 
+        time_sec = f"{result['average_duration_sec']:.6f}" if result["average_duration_sec"] is not None else "Error"
+        print(f"{result['mode']:<20} {found:<10} {time_sec:<15}")
 
+# === Main entry ===
 if __name__ == "__main__":
-    # In real-world use, this value should come from client.py
-    search_string = "your_search_term"  # Example: "data to search for"
-    run_all_benchmarks(search_string)
+    search_term = input("Enter search string: ").strip()  # Get search term from user
+    run_all_benchmarks(search_term)

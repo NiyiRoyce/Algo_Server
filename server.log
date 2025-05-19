@@ -1,44 +1,413 @@
-2025-05-07 14:35:41,797 - INFO - Starting server...
-2025-05-12 10:12:33,265 - DEBUG - Loaded algorithm: basic
-2025-05-12 10:12:33,287 - DEBUG - Loaded algorithm: compress
-2025-05-12 10:12:33,490 - DEBUG - Loaded algorithm: encrypt
-2025-05-12 10:12:33,493 - DEBUG - Loaded algorithm: parallel
-2025-05-12 10:12:33,495 - DEBUG - Loaded algorithm: streams
-2025-05-12 10:12:33,498 - DEBUG - Loaded algorithm: utils
-2025-05-12 10:12:33,506 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
-2025-05-12 10:13:03,313 - INFO - Server interrupted. Shutting down...
-2025-05-12 10:13:03,314 - INFO - Server shut down.
-2025-05-12 16:22:03,929 - DEBUG - Loaded algorithm: binary_search
-2025-05-12 16:22:04,000 - DEBUG - Loaded algorithm: hash_table
-2025-05-12 16:22:04,069 - DEBUG - Loaded algorithm: kmp
-2025-05-12 16:22:04,124 - DEBUG - Loaded algorithm: linear_search
-2025-05-12 16:22:04,213 - DEBUG - Loaded algorithm: rabin_karp
-2025-05-12 16:22:04,220 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
-2025-05-12 16:25:29,321 - DEBUG - 2025-05-12 16:25:29 | Query: 'admin' | IP: 127.0.0.1 | Duration: 14.708 ms | Found: False
-2025-05-12 16:29:08,234 - DEBUG - 2025-05-12 16:29:08 | Query: 'admin' | IP: 127.0.0.1 | Duration: 13.998 ms | Found: False
-2025-05-12 17:12:33,028 - DEBUG - Loaded algorithm: binary_search
-2025-05-12 17:12:33,034 - DEBUG - Loaded algorithm: hash_table
-2025-05-12 17:12:33,037 - DEBUG - Loaded algorithm: kmp
-2025-05-12 17:12:33,039 - DEBUG - Loaded algorithm: linear_search
-2025-05-12 17:12:33,043 - DEBUG - Loaded algorithm: rabin_karp
-2025-05-12 17:12:33,045 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
-2025-05-12 17:12:51,557 - DEBUG - 2025-05-12 17:12:51 | Query: 'testy' | IP: 127.0.0.1 | Duration: 1.630 ms | Found: False
-2025-05-12 17:13:47,007 - DEBUG - 2025-05-12 17:13:47 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 0.631 ms | Found: False
-2025-05-12 17:14:38,657 - INFO - Server interrupted. Shutting down...
-2025-05-12 17:14:38,657 - INFO - Server shut down.
-2025-05-12 20:27:22,640 - DEBUG - Loaded algorithm: binary_search
-2025-05-12 20:27:22,649 - DEBUG - Loaded algorithm: hash_table
-2025-05-12 20:27:22,654 - DEBUG - Loaded algorithm: kmp
-2025-05-12 20:27:22,664 - DEBUG - Loaded algorithm: linear_search
-2025-05-12 20:27:22,682 - DEBUG - Loaded algorithm: rabin_karp
-2025-05-12 20:27:22,692 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
-2025-05-12 20:27:48,354 - DEBUG - 2025-05-12 20:27:48 | Query: 'ire' | IP: 127.0.0.1 | Duration: 1.686 ms | Found: False
-2025-05-12 21:43:08,148 - DEBUG - Loaded algorithm: binary_search
-2025-05-12 21:43:08,153 - DEBUG - Loaded algorithm: hash_table
-2025-05-12 21:43:08,156 - DEBUG - Loaded algorithm: kmp
-2025-05-12 21:43:08,159 - DEBUG - Loaded algorithm: linear_search
-2025-05-12 21:43:08,164 - DEBUG - Loaded algorithm: rabin_karp
-2025-05-12 21:43:08,167 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
-2025-05-12 21:43:37,777 - DEBUG - 2025-05-12 21:43:37 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 4.730 ms | Found: False
-2025-05-12 21:49:02,028 - INFO - Server interrupted. Shutting down...
-2025-05-12 21:49:02,051 - INFO - Server shut down.
+2025-05-17 12:14:46,465 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:14:46,468 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:14:46,471 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:14:46,474 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:14:46,476 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:14:46,478 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-17 12:15:13,738 - INFO - Server interrupted. Shutting down...
+2025-05-17 12:15:13,740 - INFO - Server shut down.
+2025-05-17 12:15:20,719 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:15:20,722 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:15:20,724 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:15:20,726 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:15:20,728 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:15:20,886 - DEBUG - SSL enabled: Listening securely
+2025-05-17 12:15:20,887 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 12:19:37,507 - INFO - Server interrupted. Shutting down...
+2025-05-17 12:19:37,510 - INFO - Server shut down.
+2025-05-17 12:19:43,015 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:19:43,017 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:19:43,018 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:19:43,020 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:19:43,021 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:19:43,032 - DEBUG - SSL enabled: Listening securely
+2025-05-17 12:19:43,033 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 12:30:21,901 - INFO - Server interrupted. Shutting down...
+2025-05-17 12:30:21,901 - INFO - Server shut down.
+2025-05-17 12:30:24,892 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:30:24,892 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:30:24,892 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:30:24,892 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:30:24,905 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:30:24,922 - DEBUG - SSL enabled: Listening securely
+2025-05-17 12:30:24,923 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 12:33:23,927 - INFO - Server interrupted. Shutting down...
+2025-05-17 12:33:23,927 - INFO - Server shut down.
+2025-05-17 12:33:26,556 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:33:26,558 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:33:26,559 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:33:26,561 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:33:26,564 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:33:26,582 - DEBUG - SSL enabled: Listening securely
+2025-05-17 12:33:26,583 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 12:33:46,684 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 12:59:42,221 - INFO - Server interrupted. Shutting down...
+2025-05-17 12:59:42,237 - INFO - Server shut down.
+2025-05-17 12:59:47,329 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 12:59:47,331 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 12:59:47,333 - DEBUG - Loaded algorithm: kmp
+2025-05-17 12:59:47,334 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 12:59:47,335 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 12:59:47,345 - DEBUG - SSL enabled: Listening securely
+2025-05-17 12:59:47,359 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 12:59:57,606 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:04:11,782 - INFO - Server interrupted. Shutting down...
+2025-05-17 13:04:11,782 - INFO - Server shut down.
+2025-05-17 13:04:14,604 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 13:04:14,604 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 13:04:14,604 - DEBUG - Loaded algorithm: kmp
+2025-05-17 13:04:14,604 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 13:04:14,604 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 13:04:14,621 - DEBUG - SSL enabled: Listening securely
+2025-05-17 13:04:14,622 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 13:04:32,505 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:12:00,787 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:12:52,163 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:14:12,470 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 13:14:12,470 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 13:14:12,486 - DEBUG - Loaded algorithm: kmp
+2025-05-17 13:14:12,486 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 13:14:12,486 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 13:14:12,486 - INFO - Server running on 127.0.0.1:65432 | SSL: False | REREAD_ON_QUERY: True
+2025-05-17 13:14:34,088 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:32:40,839 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 13:32:40,854 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 13:32:40,854 - DEBUG - Loaded algorithm: kmp
+2025-05-17 13:32:40,854 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 13:32:40,854 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 13:32:40,876 - DEBUG - SSL enabled: Listening securely
+2025-05-17 13:32:40,877 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 13:33:01,790 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 13:33:32,355 - INFO - Server interrupted. Shutting down...
+2025-05-17 13:33:32,355 - INFO - Server shut down.
+2025-05-17 13:33:36,347 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 13:33:36,347 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 13:33:36,347 - DEBUG - Loaded algorithm: kmp
+2025-05-17 13:33:36,347 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 13:33:36,347 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 13:33:36,363 - DEBUG - SSL enabled: Listening securely
+2025-05-17 13:33:36,363 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 13:33:48,364 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 14:40:55,123 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 14:40:55,138 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 14:40:55,138 - DEBUG - Loaded algorithm: kmp
+2025-05-17 14:40:55,138 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 14:40:55,138 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 14:40:55,138 - DEBUG - SSL enabled: Listening securely
+2025-05-17 14:40:55,138 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 14:41:10,526 - WARNING -  niyi Connection timeout from 127.0.0.1
+2025-05-17 14:49:20,749 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 14:49:20,749 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 14:49:20,749 - DEBUG - Loaded algorithm: kmp
+2025-05-17 14:49:20,749 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 14:49:20,749 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 14:49:20,767 - DEBUG - SSL enabled: Listening securely
+2025-05-17 14:49:20,767 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 14:49:35,898 - WARNING -  niyi Connection timeout from 127.0.0.1
+2025-05-17 14:50:15,209 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 14:52:19,087 - INFO - Server interrupted. Shutting down...
+2025-05-17 14:52:19,087 - INFO - Server shut down.
+2025-05-17 14:52:26,768 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 14:52:26,768 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 14:52:26,768 - DEBUG - Loaded algorithm: kmp
+2025-05-17 14:52:26,768 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 14:52:26,768 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 14:52:26,794 - DEBUG - SSL enabled: Listening securely
+2025-05-17 14:52:26,796 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 14:54:47,984 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 15:01:10,237 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 15:01:10,237 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 15:01:10,237 - DEBUG - Loaded algorithm: kmp
+2025-05-17 15:01:10,237 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 15:01:10,252 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 15:01:10,267 - DEBUG - SSL enabled: secure connection established.
+2025-05-17 15:01:10,267 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True | TIMEOUT: 15s
+2025-05-17 15:01:36,354 - INFO - Connection from 127.0.0.1:65465
+2025-05-17 15:01:51,375 - WARNING - Connection timeout from 127.0.0.1:65465
+2025-05-17 15:05:51,538 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 15:05:51,538 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 15:05:51,546 - DEBUG - Loaded algorithm: kmp
+2025-05-17 15:05:51,546 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 15:05:51,546 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 15:05:51,557 - DEBUG - SSL enabled: Listening securely
+2025-05-17 15:05:51,557 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 15:06:11,241 - INFO - Connection from 127.0.0.1:65526
+2025-05-17 15:06:26,249 - WARNING - Connection timeout from 127.0.0.1
+2025-05-17 17:27:44,752 - INFO - Server interrupted. Shutting down...
+2025-05-17 17:27:44,767 - INFO - Server shut down.
+2025-05-17 17:39:09,452 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:39:09,452 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:39:09,452 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:39:09,452 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:39:09,452 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:39:09,480 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:39:09,480 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:39:17,775 - INFO - Connection from 127.0.0.1:49522
+2025-05-17 17:39:17,775 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:39:17,775 - DEBUG - Decoded query from 127.0.0.1: 'hello '
+2025-05-17 17:39:17,783 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:39:17,783 - DEBUG - 2025-05-17 17:39:17 | Query: 'hello ' | IP: 127.0.0.1 | Duration: 4.134 ms | Found: False
+2025-05-17 17:39:39,783 - INFO - Connection from 127.0.0.1:49526
+2025-05-17 17:39:39,783 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:39:39,783 - DEBUG - Decoded query from 127.0.0.1: 'niyi '
+2025-05-17 17:39:39,783 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:39:39,783 - DEBUG - 2025-05-17 17:39:39 | Query: 'niyi ' | IP: 127.0.0.1 | Duration: 3.524 ms | Found: False
+2025-05-17 17:40:11,755 - INFO - Connection from 127.0.0.1:49530
+2025-05-17 17:40:11,756 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:40:11,756 - DEBUG - Decoded query from 127.0.0.1: 'niyi '
+2025-05-17 17:40:11,756 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:40:11,756 - DEBUG - 2025-05-17 17:40:11 | Query: 'niyi ' | IP: 127.0.0.1 | Duration: 2.765 ms | Found: False
+2025-05-17 17:43:15,612 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:43:15,612 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:43:15,612 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:43:15,612 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:43:15,612 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:43:15,631 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:43:15,631 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:43:36,780 - INFO - Connection from 127.0.0.1:49557
+2025-05-17 17:43:36,780 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:43:36,780 - DEBUG - Decoded query from 127.0.0.1: 'niyi '
+2025-05-17 17:43:36,780 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:43:36,780 - DEBUG - 2025-05-17 17:43:36 | Query: 'niyi ' | IP: 127.0.0.1 | Duration: 2.578 ms | Found: False
+2025-05-17 17:44:35,505 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:44:35,505 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:44:35,505 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:44:35,505 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:44:35,505 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:44:35,524 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:44:35,524 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:44:42,614 - INFO - Connection from 127.0.0.1:49571
+2025-05-17 17:44:42,614 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:44:42,614 - DEBUG - Decoded query from 127.0.0.1: 'niyi '
+2025-05-17 17:44:42,633 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:44:42,633 - DEBUG - 2025-05-17 17:44:42 | Query: 'niyi ' | IP: 127.0.0.1 | Duration: 16.001 ms | Found: False
+2025-05-17 17:45:33,275 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:45:33,292 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:45:33,292 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:45:33,292 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:45:33,292 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:45:33,300 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:45:33,300 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:45:52,917 - INFO - Connection from 127.0.0.1:49589
+2025-05-17 17:45:52,917 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:45:52,917 - DEBUG - Decoded query from 127.0.0.1: 'test '
+2025-05-17 17:45:52,925 - DEBUG - Loaded 3 lines from file
+2025-05-17 17:45:52,925 - DEBUG - 2025-05-17 17:45:52 | Query: 'test ' | IP: 127.0.0.1 | Duration: 14.508 ms | Found: False
+2025-05-17 17:46:14,139 - INFO - Server interrupted. Shutting down...
+2025-05-17 17:46:14,139 - INFO - Server shut down.
+2025-05-17 17:47:12,324 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:47:12,324 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:47:12,324 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:47:12,324 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:47:12,324 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:47:12,324 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:47:12,324 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:47:54,869 - INFO - Connection from 127.0.0.1:49607
+2025-05-17 17:47:54,869 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:47:54,869 - DEBUG - Decoded query from 127.0.0.1: 'more than one query '
+2025-05-17 17:47:54,869 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:47:54,869 - DEBUG - 2025-05-17 17:47:54 | Query: 'more than one query ' | IP: 127.0.0.1 | Duration: 4.609 ms | Found: False
+2025-05-17 17:55:33,290 - DEBUG - Loaded algorithm: binary_search
+2025-05-17 17:55:33,290 - DEBUG - Loaded algorithm: hash_table
+2025-05-17 17:55:33,290 - DEBUG - Loaded algorithm: kmp
+2025-05-17 17:55:33,290 - DEBUG - Loaded algorithm: linear_search
+2025-05-17 17:55:33,305 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-17 17:55:33,305 - DEBUG - SSL enabled: Listening securely
+2025-05-17 17:55:33,305 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-17 17:56:02,332 - INFO - Connection from 127.0.0.1:49697
+2025-05-17 17:56:02,332 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:56:02,332 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-17 17:56:02,332 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:56:02,332 - DEBUG - 2025-05-17 17:56:02 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 2.170 ms | Found: False
+2025-05-17 17:56:36,010 - INFO - Connection from 127.0.0.1:49707
+2025-05-17 17:56:36,010 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-17 17:56:36,010 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-17 17:56:36,010 - DEBUG - Loaded 1 lines from file
+2025-05-17 17:56:36,018 - DEBUG - 2025-05-17 17:56:36 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 3.112 ms | Found: False
+2025-05-19 10:47:55,548 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 10:47:55,548 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 10:47:55,548 - DEBUG - Loaded algorithm: kmp
+2025-05-19 10:47:55,548 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 10:47:55,566 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 10:47:55,617 - DEBUG - SSL enabled: Listening securely
+2025-05-19 10:47:55,617 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 10:49:26,053 - INFO - Connection from 127.0.0.1:50643
+2025-05-19 10:49:26,053 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:49:26,053 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:49:26,053 - DEBUG - Loaded 1 lines from file
+2025-05-19 10:49:26,069 - DEBUG - 2025-05-19 10:49:26 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 13.012 ms | Found: False
+2025-05-19 10:51:52,636 - INFO - Server interrupted. Shutting down...
+2025-05-19 10:51:52,636 - INFO - Server shut down.
+2025-05-19 10:52:00,959 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 10:52:00,959 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 10:52:00,959 - DEBUG - Loaded algorithm: kmp
+2025-05-19 10:52:00,959 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 10:52:00,975 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 10:52:00,984 - DEBUG - SSL enabled: Listening securely
+2025-05-19 10:52:00,985 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 10:52:20,498 - INFO - Connection from 127.0.0.1:50661
+2025-05-19 10:52:20,498 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:52:20,498 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:52:20,507 - DEBUG - Loaded 2 lines from file
+2025-05-19 10:52:20,515 - DEBUG - 2025-05-19 10:52:20 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 12.325 ms | Found: True
+2025-05-19 10:57:49,562 - INFO - Server interrupted. Shutting down...
+2025-05-19 10:57:49,562 - INFO - Server shut down.
+2025-05-19 10:57:54,363 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 10:57:54,367 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 10:57:54,367 - DEBUG - Loaded algorithm: kmp
+2025-05-19 10:57:54,367 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 10:57:54,367 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 10:57:54,375 - DEBUG - SSL enabled: Listening securely
+2025-05-19 10:57:54,375 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 10:58:27,921 - INFO - Connection from 127.0.0.1:50758
+2025-05-19 10:58:27,921 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:58:27,921 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:58:27,930 - DEBUG - Loaded 1 lines from file
+2025-05-19 10:58:27,930 - DEBUG - 2025-05-19 10:58:27 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 4.657 ms | Found: False
+2025-05-19 10:58:46,217 - INFO - Connection from 127.0.0.1:50760
+2025-05-19 10:58:46,217 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:58:46,226 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:58:46,226 - DEBUG - Loaded 1 lines from file
+2025-05-19 10:58:46,226 - DEBUG - 2025-05-19 10:58:46 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 2.932 ms | Found: False
+2025-05-19 10:59:03,673 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 10:59:03,681 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 10:59:03,681 - DEBUG - Loaded algorithm: kmp
+2025-05-19 10:59:03,681 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 10:59:03,681 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 10:59:03,703 - DEBUG - SSL enabled: Listening securely
+2025-05-19 10:59:03,705 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 10:59:10,964 - INFO - Connection from 127.0.0.1:50766
+2025-05-19 10:59:10,964 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:59:10,964 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:59:10,964 - DEBUG - Loaded 1 lines from file
+2025-05-19 10:59:10,964 - DEBUG - 2025-05-19 10:59:10 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 2.312 ms | Found: False
+2025-05-19 10:59:29,018 - INFO - Connection from 127.0.0.1:50769
+2025-05-19 10:59:29,018 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 10:59:29,018 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 10:59:29,018 - DEBUG - Loaded 1 lines from file
+2025-05-19 10:59:29,018 - DEBUG - 2025-05-19 10:59:29 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 2.662 ms | Found: False
+2025-05-19 10:59:55,285 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 10:59:55,285 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 10:59:55,285 - DEBUG - Loaded algorithm: kmp
+2025-05-19 10:59:55,285 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 10:59:55,285 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 10:59:55,301 - DEBUG - SSL enabled: Listening securely
+2025-05-19 10:59:55,304 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 11:00:11,919 - INFO - Connection from 127.0.0.1:50780
+2025-05-19 11:00:11,928 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:00:11,928 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 11:00:11,928 - DEBUG - Loaded 1 lines from file
+2025-05-19 11:00:11,928 - DEBUG - 2025-05-19 11:00:11 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 3.948 ms | Found: False
+2025-05-19 11:00:25,712 - INFO - Connection from 127.0.0.1:50785
+2025-05-19 11:00:25,712 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:00:25,712 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 11:00:25,712 - DEBUG - Loaded 1 lines from file
+2025-05-19 11:00:25,720 - DEBUG - 2025-05-19 11:00:25 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 3.884 ms | Found: False
+2025-05-19 11:00:45,374 - INFO - Connection from 127.0.0.1:50789
+2025-05-19 11:00:45,374 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:00:45,374 - DEBUG - Decoded query from 127.0.0.1: 'kate'
+2025-05-19 11:00:45,395 - DEBUG - Loaded 2 lines from file
+2025-05-19 11:00:45,395 - DEBUG - 2025-05-19 11:00:45 | Query: 'kate' | IP: 127.0.0.1 | Duration: 20.130 ms | Found: True
+2025-05-19 11:02:54,253 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 11:02:54,253 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 11:02:54,253 - DEBUG - Loaded algorithm: kmp
+2025-05-19 11:02:54,253 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 11:02:54,253 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 11:02:54,277 - DEBUG - SSL enabled: Listening securely
+2025-05-19 11:02:54,277 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 11:03:10,068 - INFO - Connection from 127.0.0.1:50828
+2025-05-19 11:03:10,076 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:03:10,077 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 11:03:10,077 - DEBUG - Normalized query: 'niyi'
+2025-05-19 11:03:10,077 - DEBUG - Loaded 2 lines from file
+2025-05-19 11:03:10,077 - DEBUG - 2025-05-19 11:03:10 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 4.018 ms | Found: True
+2025-05-19 11:03:22,003 - INFO - Connection from 127.0.0.1:50834
+2025-05-19 11:03:22,003 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:03:22,003 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 11:03:22,003 - DEBUG - Normalized query: 'niyi'
+2025-05-19 11:03:22,011 - DEBUG - Loaded 2 lines from file
+2025-05-19 11:03:22,012 - DEBUG - 2025-05-19 11:03:22 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 3.077 ms | Found: True
+2025-05-19 11:04:15,842 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 11:04:15,842 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 11:04:15,850 - DEBUG - Loaded algorithm: kmp
+2025-05-19 11:04:15,850 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 11:04:15,850 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 11:04:15,850 - DEBUG - SSL enabled: Listening securely
+2025-05-19 11:04:15,850 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 11:04:30,268 - INFO - Connection from 127.0.0.1:50849
+2025-05-19 11:04:30,268 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 11:04:30,268 - DEBUG - Decoded query from 127.0.0.1: 'ni'
+2025-05-19 11:04:30,268 - DEBUG - Normalized query: 'ni'
+2025-05-19 11:04:30,268 - DEBUG - Loaded 1 lines from file
+2025-05-19 11:04:30,268 - DEBUG - 2025-05-19 11:04:30 | Query: 'ni' | IP: 127.0.0.1 | Duration: 4.208 ms | Found: False
+2025-05-19 13:49:28,066 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: grep
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: kmp
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: mmap
+2025-05-19 13:49:28,081 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 13:49:28,099 - DEBUG - Loaded algorithm: regex
+2025-05-19 13:49:28,099 - DEBUG - Loaded algorithm: set_lookup
+2025-05-19 13:49:28,151 - DEBUG - SSL enabled: Listening securely
+2025-05-19 13:49:28,151 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 13:49:45,053 - INFO - Connection from 127.0.0.1:56989
+2025-05-19 13:49:45,053 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 13:49:45,053 - DEBUG - Decoded query from 127.0.0.1: 'niyi'
+2025-05-19 13:49:45,053 - DEBUG - Normalized query: 'niyi'
+2025-05-19 13:49:45,053 - DEBUG - Loaded 1 lines from file
+2025-05-19 13:49:45,053 - DEBUG - 2025-05-19 13:49:45 | Query: 'niyi' | IP: 127.0.0.1 | Duration: 3.404 ms | Found: True
+2025-05-19 16:53:27,533 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 16:53:27,541 - DEBUG - Loaded algorithm: grep
+2025-05-19 16:53:27,541 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 16:53:27,541 - DEBUG - Loaded algorithm: kmp
+2025-05-19 16:53:27,541 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 16:53:27,549 - DEBUG - Loaded algorithm: mmap
+2025-05-19 16:53:27,549 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 16:53:27,549 - DEBUG - Loaded algorithm: regex
+2025-05-19 16:53:27,557 - DEBUG - Loaded algorithm: set_lookup
+2025-05-19 16:53:27,610 - DEBUG - SSL enabled: Listening securely
+2025-05-19 16:53:27,610 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 16:53:40,209 - INFO - Connection from 127.0.0.1:59729
+2025-05-19 16:53:40,209 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 16:53:40,209 - DEBUG - Decoded query from 127.0.0.1: 'fox'
+2025-05-19 16:53:40,209 - DEBUG - Normalized query: 'fox'
+2025-05-19 16:53:40,426 - DEBUG - Loaded 199979 lines from file
+2025-05-19 16:53:40,426 - DEBUG - 2025-05-19 16:53:40 | Query: 'fox' | IP: 127.0.0.1 | Duration: 216.179 ms | Found: False
+2025-05-19 16:53:52,038 - INFO - Connection from 127.0.0.1:59734
+2025-05-19 16:53:52,038 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 16:53:52,038 - DEBUG - Decoded query from 127.0.0.1: 'wind'
+2025-05-19 16:53:52,038 - DEBUG - Normalized query: 'wind'
+2025-05-19 16:53:52,262 - DEBUG - Loaded 199979 lines from file
+2025-05-19 16:53:52,262 - DEBUG - 2025-05-19 16:53:52 | Query: 'wind' | IP: 127.0.0.1 | Duration: 225.329 ms | Found: False
+2025-05-19 16:54:01,602 - INFO - Connection from 127.0.0.1:59736
+2025-05-19 16:54:01,602 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 16:54:01,602 - DEBUG - Decoded query from 127.0.0.1: 'wind'
+2025-05-19 16:54:01,602 - DEBUG - Normalized query: 'wind'
+2025-05-19 16:54:01,818 - DEBUG - Loaded 199979 lines from file
+2025-05-19 16:54:01,818 - DEBUG - 2025-05-19 16:54:01 | Query: 'wind' | IP: 127.0.0.1 | Duration: 216.436 ms | Found: False
+2025-05-19 16:54:21,713 - INFO - Connection from 127.0.0.1:59744
+2025-05-19 16:54:21,713 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 16:54:21,713 - DEBUG - Decoded query from 127.0.0.1: 'high'
+2025-05-19 16:54:21,721 - DEBUG - Normalized query: 'high'
+2025-05-19 16:54:21,929 - DEBUG - Loaded 199979 lines from file
+2025-05-19 16:54:21,929 - DEBUG - 2025-05-19 16:54:21 | Query: 'high' | IP: 127.0.0.1 | Duration: 211.286 ms | Found: False
+2025-05-19 16:54:34,640 - INFO - Connection from 127.0.0.1:59746
+2025-05-19 16:54:34,640 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 16:54:34,640 - DEBUG - Decoded query from 127.0.0.1: 'high'
+2025-05-19 16:54:34,640 - DEBUG - Normalized query: 'high'
+2025-05-19 16:54:34,911 - DEBUG - Loaded 199979 lines from file
+2025-05-19 16:54:34,911 - DEBUG - 2025-05-19 16:54:34 | Query: 'high' | IP: 127.0.0.1 | Duration: 275.858 ms | Found: False
+2025-05-19 17:03:39,067 - DEBUG - Loaded algorithm: binary_search
+2025-05-19 17:03:39,067 - DEBUG - Loaded algorithm: hash_table
+2025-05-19 17:03:39,075 - DEBUG - Loaded algorithm: kmp
+2025-05-19 17:03:39,075 - DEBUG - Loaded algorithm: linear_search
+2025-05-19 17:03:39,075 - DEBUG - Loaded algorithm: rabin_karp
+2025-05-19 17:03:39,144 - DEBUG - SSL enabled: Listening securely
+2025-05-19 17:03:39,144 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 17:03:55,435 - INFO - Connection from 127.0.0.1:59873
+2025-05-19 17:03:55,451 - DEBUG - Waiting for up to 1024 bytes from 127.0.0.1
+2025-05-19 17:03:55,454 - DEBUG - Decoded query from 127.0.0.1: 'high'
+2025-05-19 17:03:55,457 - DEBUG - Normalized query: 'high'
+2025-05-19 17:03:55,783 - DEBUG - Loaded 199979 lines from file
+2025-05-19 17:03:55,783 - DEBUG - 2025-05-19 17:03:55 | Query: 'high' | IP: 127.0.0.1 | Duration: 337.022 ms | Found: False

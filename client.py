@@ -1,10 +1,8 @@
 import socket
 import ssl
 import logging
-import gzip
 import argparse
 from pathlib import Path
-from io import BytesIO
 from configparser import ConfigParser
 from typing import Optional
 
@@ -16,6 +14,9 @@ BUFFER_SIZE = 1024
 logging.basicConfig(level=logging.DEBUG, format="DEBUG: %(message)s")
 
 def load_config(config_file: str = "config.ini") -> dict:
+    """
+    Loads configuration from the config file.
+    """
     config = ConfigParser()
     config.read(config_file)
 
@@ -24,35 +25,45 @@ def load_config(config_file: str = "config.ini") -> dict:
             "host": config.get("CLIENT", "host", fallback="127.0.0.1"),
             "port": config.getint("CLIENT", "port", fallback=65432),
             "ssl_enabled": config.getboolean("CLIENT", "ssl_enabled", fallback=False),
-            "certfile": config.get("SERVER", "certfile", fallback=None),
-            "keyfile": config.get("SERVER", "keyfile", fallback=None)
+            "certfile": config.get("SERVER", "certfile", fallback=None),  # use SERVER section
+            "keyfile": config.get("SERVER", "keyfile", fallback=None),  # use SERVER section
         }
     except Exception as e:
         logging.error(f"Error reading config: {e}")
         raise
 
 def send_string(sock: socket.socket, query: str) -> None:
-    payload = query.encode("utf-8") + b"\x00"
+    """
+    Send the query string to the server.
+    """
+    payload = query.encode("utf-8")
     sock.sendall(payload)
-    response = sock.recv(BUFFER_SIZE).decode("utf-8").strip()
-    logging.debug(f"Query: '{query}' | Response: {response}")
 
-def compress_file(file_path: Path) -> bytes:
-    with file_path.open("rb") as f:
-        raw_data = f.read()
-
-    buffer = BytesIO()
-    with gzip.GzipFile(fileobj=buffer, mode="wb") as gz:
-        gz.write(raw_data)
-    return buffer.getvalue()
+    # Handle possible incomplete response
+    response = b""
+    while True:
+        chunk = sock.recv(BUFFER_SIZE)
+        response += chunk
+        if len(chunk) < BUFFER_SIZE:
+            break  # End of response
+    logging.debug(f"Query: '{query}' | Response: {response.decode('utf-8').strip()}")
 
 def create_connection(host: str, port: int, ssl_enabled: bool,
                       certfile: Optional[Path], keyfile: Optional[Path]) -> socket.socket:
+    """
+    Creates and returns a socket connection, optionally wrapped in SSL.
+    If SSL is enabled, this function bypasses certificate verification for self-signed certificates.
+    """
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
     if ssl_enabled:
         logging.debug("Attempting SSL connection...")
         context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
+        
+        # Bypass certificate verification (accept self-signed cert)
+        context.check_hostname = False  # Do not check hostnames in the cert
+        context.verify_mode = ssl.CERT_NONE  # Disable certificate verification
+
         if certfile and keyfile:
             context.load_cert_chain(certfile=str(certfile), keyfile=str(keyfile))
         elif certfile:
@@ -63,56 +74,46 @@ def create_connection(host: str, port: int, ssl_enabled: bool,
     logging.info(f"Connected to {host}:{port} (SSL: {ssl_enabled})")
     return sock
 
-def send_query(sock: socket.socket, query: str, file_path: Optional[Path] = None, compress: bool = False) -> None:
+
+def send_query(sock: socket.socket, query: str) -> None:
+    """
+    Send the query string to the server, and print the response.
+    """
     if query:
         if len(query.encode("utf-8")) > MAX_PAYLOAD_SIZE:
             logging.error(f"Query exceeds {MAX_PAYLOAD_SIZE} bytes.")
             return
         send_string(sock, query)
 
-    elif file_path:
-        if compress:
-            compressed = compress_file(file_path)
-            sock.sendall(compressed)
-            response = sock.recv(BUFFER_SIZE).decode("utf-8").strip()
-            logging.debug(f"[COMPRESSED] Response: {response}")
-        else:
-            with file_path.open("r", encoding="utf-8") as file:
-                for line in file:
-                    line = line.strip()
-                    if line:
-                        send_string(sock, line)
-
 def parse_args() -> argparse.Namespace:
+    """
+    Parse command line arguments.
+    """
     parser = argparse.ArgumentParser(description="TCP client for querying the server.")
-    parser.add_argument('--file', type=str, help="Path to input file")
     parser.add_argument('--query', type=str, help="Single query string")
-    parser.add_argument('--cert', type=str, help="Path to SSL certificate (overrides config)")
-    parser.add_argument('--compress', action='store_true', help="Compress file before sending")
     return parser.parse_args()
 
 def main() -> None:
+    """
+    Main function to connect to the server and send the query.
+    """
     config = load_config()
     args = parse_args()
 
-    file_path = Path(args.file) if args.file else None
     query = args.query
 
-    if not query and not file_path:
-        logging.error("You must provide either --query or --file.")
+    if not query:
+        logging.error("You must provide a query using --query.")
         return
 
-    if file_path and not file_path.exists():
-        logging.error(f"File not found: {file_path}")
-        return
-
-    certfile = Path(args.cert) if args.cert else (Path(config["certfile"]) if config["certfile"] else None)
+    certfile = Path(config["certfile"]) if config["certfile"] else None
     keyfile = Path(config["keyfile"]) if config["keyfile"] else None
 
     if config["ssl_enabled"] and not certfile:
         logging.error("SSL is enabled but no certificate was provided.")
         return
 
+    # Create a connection to the server
     sock = create_connection(
         host=config["host"],
         port=config["port"],
@@ -121,7 +122,10 @@ def main() -> None:
         keyfile=keyfile
     )
 
-    send_query(sock, query, file_path, compress=args.compress)
+    # Send the query to the server
+    send_query(sock, query)
+
+    # Close the socket
     sock.close()
 
 if __name__ == "__main__":

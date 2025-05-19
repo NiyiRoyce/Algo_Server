@@ -3,10 +3,10 @@ from typing import List, Tuple
 
 
 def kmp_search(
-    text: str, 
-    search_string: str, 
-    case_sensitive: bool = False, 
-    whole_word: bool = False
+    text: str,
+    search_string: str,
+    case_sensitive: bool = False,
+    whole_word: bool = True
 ) -> Tuple[bool, List[int]]:
     """
     Perform the Knuth-Morris-Pratt (KMP) string matching algorithm to search for 
@@ -22,11 +22,11 @@ def kmp_search(
     Returns:
         Tuple[bool, List[int]]: A tuple containing a boolean indicating if any match was found,
                                  and a list of starting indices of all matches.
-    
+
     Example:
         kmp_search("ababcababcabc", "abc", case_sensitive=True)
         returns: (True, [2, 7, 10])
-    
+
     Edge Cases:
         - If 'search_string' is an empty string, it will return (False, []).
         - If 'text' does not contain 'search_string', it will return (False, []).
@@ -37,7 +37,7 @@ def kmp_search(
         text = text.lower()
         search_string = search_string.lower()
 
-    # Normalize whitespace
+    # Normalize whitespace in the search string
     search_string = re.sub(r'\s+', ' ', search_string.strip())
     
     # If whole word search is enabled, use word boundaries
@@ -73,22 +73,25 @@ def kmp_search(
     n = len(text)
     m = len(search_string)
 
-    # Preprocess the search string (pattern)
+    # Preprocess the search string (pattern) to get the LPS table
     lps = preprocess_pattern(search_string)
 
     matches = []
     i = 0  # Index for text
     j = 0  # Index for search_string (pattern)
 
+    # Perform the search
     while i < n:
         if text[i] == search_string[j]:
             i += 1
             j += 1
         
+        # If a full match of search_string is found
         if j == m:
             matches.append(i - j)  # Match found at index (i - j)
-            j = lps[j - 1]
+            j = lps[j - 1]  # Use LPS table to skip unnecessary comparisons
         elif i < n and text[i] != search_string[j]:
+            # Mismatch, use the LPS table to avoid unnecessary comparisons
             if j != 0:
                 j = lps[j - 1]
             else:

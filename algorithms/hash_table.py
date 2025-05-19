@@ -1,7 +1,6 @@
 import re
 from typing import Dict, List, Tuple
 
-
 def hash_table_search(
     text: str,
     search_string: str,
@@ -32,6 +31,10 @@ def hash_table_search(
         - If no matches are found, the function will return False, [].
     """
     
+    # Early return for empty search string
+    if not search_string:
+        return (False, [])
+
     # Normalize the search string based on case sensitivity
     if not case_sensitive:
         search_string = search_string.lower()
@@ -39,26 +42,25 @@ def hash_table_search(
     # Normalize whitespace (strip leading/trailing whitespace and reduce multiple spaces)
     search_string = re.sub(r'\s+', ' ', search_string.strip())
 
-    # Split the text into words (normalize it as well)
+    # Split the text into words and track their positions
     words = text.split()
-
+    
     # Initialize the hash table to store positions
     hash_table: Dict[str, List[int]] = {}
 
-    # If whole word search is enabled, use word boundaries to ensure exact word matches
-    if whole_word:
-        pattern = r'\b' + re.escape(search_string) + r'\b'
-        for i, word in enumerate(words):
-            normalized_word = word.lower() if not case_sensitive else word
-            if re.search(pattern, normalized_word):
+    for i, word in enumerate(words):
+        # Normalize word based on case sensitivity
+        normalized_word = word.lower() if not case_sensitive else word
+        
+        if whole_word:
+            # Whole word search: check if the word matches exactly (not a substring)
+            if normalized_word == search_string:
                 if normalized_word not in hash_table:
                     hash_table[normalized_word] = []
                 hash_table[normalized_word].append(i)
-    else:
-        # Regular substring search
-        for i, word in enumerate(words):
-            normalized_word = word.lower() if not case_sensitive else word
-            if normalized_word == search_string:
+        else:
+            # Regular substring search (find search_string within the word)
+            if search_string in normalized_word:
                 if normalized_word not in hash_table:
                     hash_table[normalized_word] = []
                 hash_table[normalized_word].append(i)
