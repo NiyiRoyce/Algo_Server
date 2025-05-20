@@ -1,8 +1,10 @@
 import time
 import json
+import os
 from pathlib import Path
 import configparser
 from typing import Any, Callable, Dict, Tuple, Union, List
+from memory_profiler import memory_usage
 
 # === Import search algorithms ===
 from algorithms.regex_search import regex_search
@@ -43,6 +45,7 @@ def load_config(path: str = "config.ini") -> Dict[str, Any]:
 def normalize_result(result: Any) -> Tuple[bool, Union[int, List[int]]]:
     """
     Normalize the result to consistently return whether the string was found or not.
+    Handles various result types and formats them uniformly.
     
     Parameters:
         result: The result from the search function, which could be in various formats.
@@ -86,7 +89,7 @@ def benchmark_mode(
     runs: int = 5
 ) -> Dict[str, Any]:
     """
-    Benchmarks a specific search function over multiple runs.
+    Benchmarks a specific search function over multiple runs, also profiling memory usage.
     
     Parameters:
         mode (str): The name of the mode/algorithm being tested.
@@ -100,6 +103,7 @@ def benchmark_mode(
     """
     durations = []
     cpu_durations = []
+    memory_usages = []
     final_result = None
 
     try:
@@ -113,6 +117,10 @@ def benchmark_mode(
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
+
+                # Memory profiling
+                mem_usage = memory_usage((search_func, (file_content, search_string)))
+                memory_usages.append(max(mem_usage))
 
                 result = search_func(file_content, search_string)
 
@@ -132,6 +140,10 @@ def benchmark_mode(
                 cpu_start = time.process_time()
                 start = time.time()
 
+                # Memory profiling
+                mem_usage = memory_usage((search_func, (search_string, file_lines)))
+                memory_usages.append(max(mem_usage))
+
                 result = search_func(search_string, file_lines)
 
                 end = time.time()
@@ -146,6 +158,10 @@ def benchmark_mode(
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
+
+                # Memory profiling
+                mem_usage = memory_usage((search_func, (search_string, file_path)))
+                memory_usages.append(max(mem_usage))
 
                 result = search_func(search_string, file_path)
 
@@ -164,7 +180,8 @@ def benchmark_mode(
             "average_duration_sec": None,
             "average_cpu_time_sec": None,
             "result_found": None,
-            "result_size": None
+            "result_size": None,
+            "max_memory_usage_mb": None
         }
 
     # Normalize the result to a consistent format
@@ -178,6 +195,7 @@ def benchmark_mode(
 
     print(f"  - First Position: {first_position}")
     print(f"  - Average duration: {round(sum(durations) / runs, 6)} sec")
+    print(f"  - Max memory usage: {max(memory_usages)} MB")
 
     return {
         "mode": mode,
@@ -186,6 +204,7 @@ def benchmark_mode(
         "result_found": found,
         "result_size": len(positions),
         "first_position": first_position,
+        "max_memory_usage_mb": max(memory_usages),
         "error": None,
         "raw_result": str(final_result)  # Add the raw result for debugging
     }
@@ -208,9 +227,11 @@ def run_all_benchmarks(search_string: str) -> None:
         print(f"ERROR: File not found: {source_file}")
         return
 
+    # Get file size efficiently
     file_size = source_path.stat().st_size
 
     try:
+        # Get line count efficiently using os.stat
         line_count = sum(1 for _ in open(source_file, encoding="utf-8"))
     except Exception as e:
         print(f"WARNING: Could not count lines: {e}")
@@ -253,13 +274,14 @@ def run_all_benchmarks(search_string: str) -> None:
     
     # Print a summary table
     print("\n=========== BENCHMARK SUMMARY ===========")
-    print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15} {'First Position':<15}")
-    print("-" * 70)
+    print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15} {'First Position':<15} {'Max Memory Usage (MB)'}")
+    print("-" * 80)
     for result in results:
         found = "Yes" if result["result_found"] else "No"
         time_sec = f"{result['average_duration_sec']:.6f}" if result["average_duration_sec"] is not None else "Error"
         first_pos = result["first_position"] if result["first_position"] else "N/A"
-        print(f"{result['mode']:<20} {found:<10} {time_sec:<15} {first_pos:<15}")
+        memory_usage = f"{result['max_memory_usage_mb']:.2f}" if result["max_memory_usage_mb"] else "N/A"
+        print(f"{result['mode']:<20} {found:<10} {time_sec:<15} {first_pos:<15} {memory_usage}")
 
 # === Main entry ===
 if __name__ == "__main__":

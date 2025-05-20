@@ -3,3 +3,4 @@ pytest>=7.0.0
 matplotlib>=3.5.0
 configparser>=5.0.0
 mypy>=0.910
+memory-profiler
