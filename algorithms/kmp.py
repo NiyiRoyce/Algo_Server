@@ -14,7 +14,7 @@ def is_word_boundary(text: str, pos: int) -> bool:
     return (text[pos - 1].isalnum() and not text[pos].isalnum()) or \
            (not text[pos - 1].isalnum() and text[pos].isalnum())
 
-def kmp_search(text: str, search_string: str) -> bool:
+def kmp_search(text: str, search_string: str) -> tuple:
     """
     Perform a case-insensitive whole-word KMP search.
 
@@ -23,10 +23,12 @@ def kmp_search(text: str, search_string: str) -> bool:
         search_string (str): The string to search for.
 
     Returns:
-        bool: True if a whole-word match is found, False otherwise.
+        tuple: (bool, index) where:
+               - bool is True if a whole-word match is found, False otherwise.
+               - index is the index of the first occurrence as a list [i] if found, or an empty list [] if not found.
     """
     if not text or not search_string or len(search_string) > len(text):
-        return False
+        return False, []  # Return False and an empty list if input is invalid or search string is longer than text
 
     # Normalize both text and pattern
     text_to_search = text.lower()
@@ -61,8 +63,11 @@ def kmp_search(text: str, search_string: str) -> bool:
 
         if j == m:
             start = i - j
+            # Check for word boundaries at the start and end of the match
             if is_word_boundary(text_to_search, start) and is_word_boundary(text_to_search, start + m):
-                return True
+                index = start  # First occurrence index in the entire text
+                return True, [index]  # Return True and the index in a list
+
             j = lps[j - 1]
 
         elif i < n and pattern[j] != text_to_search[i]:
@@ -71,4 +76,4 @@ def kmp_search(text: str, search_string: str) -> bool:
             else:
                 i += 1
 
-    return False
+    return False, []  # Return False and an empty list if no match is found

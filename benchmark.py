@@ -15,7 +15,7 @@ from algorithms.rabin_karp import rabin_karp
 def load_config(path: str = "config.ini") -> Dict[str, Any]:
     """
     Load the configuration from the 'config.ini' file.
-
+    
     Parameters:
         path (str): The path to the config file. Defaults to "config.ini".
     
@@ -36,7 +36,7 @@ def load_config(path: str = "config.ini") -> Dict[str, Any]:
     }
 
 # === Normalize results ===
-def normalize_result(result: Any) -> Tuple[bool, int]:
+def normalize_result(result: Any) -> Tuple[bool, Union[int, List[int]]]:
     """
     Normalize the result to consistently return whether the string was found or not.
     
@@ -44,29 +44,29 @@ def normalize_result(result: Any) -> Tuple[bool, int]:
         result: The result from the search function, which could be in various formats.
     
     Returns:
-        Tuple[bool, int]: A tuple with:
+        Tuple[bool, Union[int, List[int]]]: A tuple with:
             - bool: indicating whether the string was found or not.
-            - int: always 0 as the size is no longer necessary.
+            - int or List[int]: Position(s) of the match or `0` if not applicable.
     """
     # Handle boolean results
     if isinstance(result, bool):
         return result, 0
     
-    # Handle tuple results like (True, line_number) or (True, [positions])
+    # Handle tuple results like (True, [positions]) or (True, line_number)
     elif isinstance(result, tuple) and len(result) >= 1:
         # Extract the boolean part (first element)
         found = result[0]
         
-        # If the second element is a list, check if it's non-empty
+        # If the second element is a list, return positions
         if len(result) > 1 and isinstance(result[1], list):
-            # If list is non-empty, string was found
-            found = bool(result[1]) if isinstance(found, bool) else found
+            return found, result[1]  # Return the list of positions
             
-        return found, 0
+        # Otherwise, just return the first match
+        return found, result[1] if isinstance(result[1], int) else 0
         
     # Handle list results or any other type
     elif isinstance(result, list):
-        return bool(result), 0
+        return bool(result), result  # Return positions or 0 if not found
         
     # Default case - result couldn't be interpreted
     else:
@@ -165,10 +165,11 @@ def benchmark_mode(
         }
 
     # Normalize the result to a consistent format
-    found, result_size = normalize_result(final_result)
+    found, positions = normalize_result(final_result)
     
     print(f"  - Result: {'Found' if found else 'Not found'}")
     print(f"  - Raw result: {final_result}")
+    print(f"  - First Position: {positions[0] if isinstance(positions, list) else positions}")
     print(f"  - Average duration: {round(sum(durations) / runs, 6)} sec")
 
     return {
@@ -176,7 +177,8 @@ def benchmark_mode(
         "average_duration_sec": round(sum(durations) / runs, 6),
         "average_cpu_time_sec": round(sum(cpu_durations) / runs, 6),
         "result_found": found,
-        "result_size": result_size,
+        "result_size": len(positions),
+        "first_position": positions[0] if isinstance(positions, list) else positions,
         "error": None,
         "raw_result": str(final_result)  # Add the raw result for debugging
     }
@@ -244,12 +246,13 @@ def run_all_benchmarks(search_string: str) -> None:
     
     # Print a summary table
     print("\n=========== BENCHMARK SUMMARY ===========")
-    print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15}")
-    print("-" * 50)
+    print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15} {'First Position':<15}")
+    print("-" * 70)
     for result in results:
         found = "Yes" if result["result_found"] else "No" 
         time_sec = f"{result['average_duration_sec']:.6f}" if result["average_duration_sec"] is not None else "Error"
-        print(f"{result['mode']:<20} {found:<10} {time_sec:<15}")
+        first_pos = result["first_position"] if result["first_position"] else "N/A"
+        print(f"{result['mode']:<20} {found:<10} {time_sec:<15} {first_pos:<15}")
 
 # === Main entry ===
 if __name__ == "__main__":

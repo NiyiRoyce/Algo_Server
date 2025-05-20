@@ -1,6 +1,7 @@
-def search_linear(text: str, search_string: str) -> bool:
+def search_linear(text: str, search_string: str) -> tuple:
     """
     Performs a case-insensitive linear search for a whole word within the given text.
+    Returns a tuple with a boolean and the index of the first occurrence if found.
 
     The search string will only match if it is surrounded by spaces, line breaks,
     punctuation, or at the start/end of the string.
@@ -10,10 +11,12 @@ def search_linear(text: str, search_string: str) -> bool:
         search_string (str): The string to search for
         
     Returns:
-        bool: True if the search string is found as a whole word, False otherwise
+        tuple: (bool, index) where:
+               - bool is True if the search string is found, False otherwise.
+               - index is the index of the first occurrence if found, or an empty list [] if not found.
     """
     if not search_string:
-        return False
+        return False, []  # If the search string is empty, return False and an empty list
 
     # Convert both the text and search string to lowercase for case-insensitive comparison
     text = text.lower()
@@ -23,7 +26,7 @@ def search_linear(text: str, search_string: str) -> bool:
     
     # Check if search string is longer than the text
     if m > n:
-        return False
+        return False, []  # If the search string is longer than the text, return False and an empty list
 
     # Check word boundaries (space, tab, newline, punctuation)
     word_boundary_chars = {' ', '\t', '\n', ',', '.', ':', ';', '!', '?', '-'}
@@ -38,7 +41,7 @@ def search_linear(text: str, search_string: str) -> bool:
             
             # If both before and after conditions are satisfied, it's a whole word match
             if before_ok and after_ok:
-                return True
+                return True, [i]  # Return True and the index of the first occurrence
 
     # If we get here, the search string was not found
-    return False
+    return False, []  # Return False and an empty list if the search string was not found
