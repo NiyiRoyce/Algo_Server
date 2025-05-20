@@ -1,162 +1,98 @@
 import socket
 import ssl
-import pytest
-import configparser
-from pathlib import Path
+import subprocess
 import time
-from unittest import mock
+import pytest
+import os
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
-CONFIG_PATH = Path("config.ini")
+# === Configuration Paths ===
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = PROJECT_ROOT / "config.ini"
+LOG_FILE = PROJECT_ROOT / "server.log"
+CERT_FILE = PROJECT_ROOT / "certs/server.crt"
+KEY_FILE = PROJECT_ROOT / "certs/server.key"
+
 HOST = "127.0.0.1"
 PORT = 65432
-SSL_ENABLED = True
-QUERY_EXISTS = "This line exists"
-QUERY_NOT_EXISTS = "ThisDoesNotExistXYZ"
 
-
+# === Server Launch ===
 @pytest.fixture(scope="module")
-def server_config():
-    """Load config.ini settings."""
-    config = configparser.ConfigParser()
-    config.read(CONFIG_PATH)
-    return config['SERVER']
+def start_ssl_server():
+    server_proc = subprocess.Popen(
+        ["python", "server.py"],
+        cwd=PROJECT_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env={**os.environ, "PYTHONUNBUFFERED": "1"},
+    )
+    time.sleep(2)  # Give server time to start
+    yield
+    server_proc.terminate()
+    server_proc.wait(timeout=5)
 
+# === SSL Client Helper ===
+@pytest.fixture
+def ssl_client():
+    context = ssl.create_default_context()
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_NONE  # Use CERT_REQUIRED if validating certs
 
-def send_query(query: str, use_ssl: bool = SSL_ENABLED) -> str:
-    """Helper function to send a query and return server response."""
-    try:
-        sock = socket.create_connection((HOST, PORT), timeout=5)
+    def send(query: str) -> str:
+        with socket.create_connection((HOST, PORT), timeout=5) as sock:
+            with context.wrap_socket(sock, server_hostname="localhost") as ssock:
+                ssock.sendall(query.encode("utf-8"))
+                return ssock.recv(1024).decode("utf-8").strip()
 
-        if use_ssl:
-            context = ssl.create_default_context()
-            context.check_hostname = False
-            context.verify_mode = ssl.CERT_NONE
-            sock = context.wrap_socket(sock, server_hostname=HOST)
+    return send
 
-        payload = query.encode().ljust(1024, b'\x00')  # Ensure payload is 1024 bytes
-        sock.sendall(payload)
-        response = sock.recv(1024).decode().strip()
-        sock.close()
-        return response
-    except socket.timeout:
-        return "TIMEOUT"
-    except socket.error as e:
-        return f"SOCKET ERROR: {e}"
+# === Tests ===
 
+def test_query_found(start_ssl_server, ssl_client):
+    resp = ssl_client("test")
+    assert resp in {"STRING EXISTS", "STRING NOT FOUND"}
 
-def test_query_exists(server_config):
-    """Test that an exact line returns 'STRING EXISTS'."""
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING EXISTS\n"
+def test_query_not_found(start_ssl_server, ssl_client):
+    resp = ssl_client("thisshouldnotmatchanythinginfile")
+    assert resp == "STRING NOT FOUND"
 
-        response = send_query(QUERY_EXISTS)
-        assert response == "STRING EXISTS", f"Expected 'STRING EXISTS' but got {response}"
+def test_empty_query(start_ssl_server, ssl_client):
+    resp = ssl_client("\n")
+    assert resp == "STRING NOT FOUND"
 
+def test_too_large_payload(start_ssl_server, ssl_client):
+    resp = ssl_client("a" * 2048)
+    assert "ERROR: PAYLOAD TOO LARGE" in resp
 
-def test_query_not_exists(server_config):
-    """Test that a non-existent string returns 'STRING NOT FOUND'."""
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING NOT FOUND\n"
+def test_regex_special_chars(start_ssl_server, ssl_client):
+    resp = ssl_client(r".*")
+    assert resp in {"STRING EXISTS", "STRING NOT FOUND"}
 
-        response = send_query(QUERY_NOT_EXISTS)
-        assert response == "STRING NOT FOUND", f"Expected 'STRING NOT FOUND' but got {response}"
+def test_response_time(start_ssl_server, ssl_client):
+    start = time.time()
+    resp = ssl_client("test")
+    duration = time.time() - start
+    assert duration < 2.0, f"Server took too long: {duration:.2f}s"
+    assert resp in {"STRING EXISTS", "STRING NOT FOUND"}
 
+def test_concurrent_clients(start_ssl_server, ssl_client):
+    queries = ["test", "randomtext", ".", "nothinghere"] * 5
 
-def test_ssl_toggle(server_config):
-    """Test server response with SSL disabled (if supported)."""
-    if server_config.getboolean('ssl_enabled'):
-        # If server requires SSL, this should fail
-        with pytest.raises(Exception):
-            send_query("Test", use_ssl=False)
-    else:
-        # If SSL disabled, plain socket should succeed
-        with mock.patch('socket.create_connection') as mock_connection:
-            mock_socket = mock.MagicMock()
-            mock_connection.return_value = mock_socket
-            mock_socket.recv.return_value = b"STRING EXISTS\n"
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        results = list(executor.map(ssl_client, queries))
 
-            response = send_query("Test", use_ssl=False)
-            assert "STRING" in response, f"Expected response to contain 'STRING', but got {response}"
+    for result in results:
+        assert result in {
+            "STRING EXISTS",
+            "STRING NOT FOUND",
+            "ERROR: PAYLOAD TOO LARGE",
+            "ERROR: CONNECTION TIMEOUT",
+        }
 
+def test_log_contains_query_entry(start_ssl_server):
+    time.sleep(1)  # Allow server to flush logs
+    assert LOG_FILE.exists(), "server.log file does not exist"
 
-def test_reread_toggle(tmp_path, monkeypatch):
-    """Test the REREAD_ON_QUERY toggle using a temp file."""
-    temp_file = tmp_path / "dynamic.txt"
-    temp_file.write_text("DynamicLine\n")
-
-    # Patch config temporarily
-    monkeypatch.setitem(CONFIG_PATH, "SERVER", {"linuxpath": str(temp_file), "reread_on_query": "true"})
-
-    # Test initial presence
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING EXISTS\n"
-
-        response = send_query("DynamicLine")
-        assert response == "STRING EXISTS", f"Expected 'STRING EXISTS' but got {response}"
-
-    # Modify file
-    temp_file.write_text("ChangedContent\n")
-    
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING NOT FOUND\n"
-
-        response = send_query("DynamicLine")
-        assert response == "STRING NOT FOUND", f"Expected 'STRING NOT FOUND' but got {response}"
-
-
-def test_long_query_trimmed():
-    """Test max payload boundary and trimming."""
-    long_query = "A" * 2048
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING NOT FOUND\n"
-
-        response = send_query(long_query)
-        assert response in {"STRING NOT FOUND", "STRING EXISTS"}, \
-            f"Expected 'STRING NOT FOUND' or 'STRING EXISTS' but got {response}"
-
-
-def test_empty_query():
-    """Test sending an empty query."""
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.return_value = b"STRING NOT FOUND\n"
-
-        response = send_query("")
-        assert response == "STRING NOT FOUND", f"Expected 'STRING NOT FOUND' but got {response}"
-
-
-def test_query_timeout():
-    """Test timeout handling from server side (simulate with long wait)."""
-    start_time = time.time()
-
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_socket = mock.MagicMock()
-        mock_connection.return_value = mock_socket
-        mock_socket.recv.side_effect = socket.timeout  # Simulate a timeout
-
-        response = send_query("test query")  # This should timeout or take longer
-        duration = time.time() - start_time
-
-        # Check that the response is a timeout and that it took at least some time to return
-        assert response == "TIMEOUT", f"Expected 'TIMEOUT' but got {response}"
-        assert duration > 3, f"Expected timeout to take more than 3 seconds, but took {duration}s"
-
-
-def test_server_socket_error():
-    """Test server socket errors (e.g., server is down)."""
-    with mock.patch('socket.create_connection') as mock_connection:
-        mock_connection.side_effect = socket.error("Server down")
-
-        response = send_query("Test")
-        assert response.startswith("SOCKET ERROR"), f"Expected SOCKET ERROR but got {response}"
+    log_content = LOG_FILE.read_text()
+    assert "Query:" in log_content or "Connection from" in log_content
