@@ -24,6 +24,10 @@ def load_config(path: str = "config.ini") -> Dict[str, Any]:
     """
     config = configparser.ConfigParser()
     config.read(path)
+    
+    if not config.has_section("SERVER"):
+        raise ValueError(f"Missing 'SERVER' section in config file: {path}")
+    
     return {
         "server": {
             "host": config.get("SERVER", "host"),
@@ -100,59 +104,58 @@ def benchmark_mode(
 
     try:
         print(f"Running benchmark for {mode}...")
-        
+
         # For functions that operate on file content
         if mode in ["regex_search", "indexed_search", "kmp_search", "rabin_karp", "linear_search"]:
             with open(file_path, 'r', encoding="utf-8") as file:
                 file_content = file.read()
-            
+
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
-                
-                # All functions use the same parameter order for consistency
+
                 result = search_func(file_content, search_string)
-                
+
                 end = time.time()
                 cpu_end = time.process_time()
-                
+
                 durations.append(end - start)
                 cpu_durations.append(cpu_end - cpu_start)
                 final_result = result
-                
+
         # Handle set_lookup separately as it needs lines as a set
         elif mode == "set_lookup":
             with open(file_path, 'r', encoding="utf-8") as file:
                 file_lines = set(line.strip() for line in file)
-                
+
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
-                
+
                 result = search_func(search_string, file_lines)
-                
+
                 end = time.time()
                 cpu_end = time.process_time()
-                
+
                 durations.append(end - start)
                 cpu_durations.append(cpu_end - cpu_start)
                 final_result = result
-                
+
         # For functions that operate on file paths directly (if any)
         elif mode in ["grep_search", "mmap_search"]:
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
-                
+
                 result = search_func(search_string, file_path)
-                
+
                 end = time.time()
                 cpu_end = time.process_time()
-                
+
                 durations.append(end - start)
                 cpu_durations.append(cpu_end - cpu_start)
                 final_result = result
-                
+
     except Exception as e:
         print(f"ERROR: {mode} benchmark failed: {str(e)}")
         return {
@@ -166,10 +169,14 @@ def benchmark_mode(
 
     # Normalize the result to a consistent format
     found, positions = normalize_result(final_result)
-    
+
     print(f"  - Result: {'Found' if found else 'Not found'}")
     print(f"  - Raw result: {final_result}")
-    print(f"  - First Position: {positions[0] if isinstance(positions, list) else positions}")
+
+    # Ensure safe access to positions
+    first_position = positions[0] if isinstance(positions, list) and positions else positions
+
+    print(f"  - First Position: {first_position}")
     print(f"  - Average duration: {round(sum(durations) / runs, 6)} sec")
 
     return {
@@ -178,7 +185,7 @@ def benchmark_mode(
         "average_cpu_time_sec": round(sum(cpu_durations) / runs, 6),
         "result_found": found,
         "result_size": len(positions),
-        "first_position": positions[0] if isinstance(positions, list) else positions,
+        "first_position": first_position,
         "error": None,
         "raw_result": str(final_result)  # Add the raw result for debugging
     }
@@ -200,9 +207,9 @@ def run_all_benchmarks(search_string: str) -> None:
     if not source_path.exists():
         print(f"ERROR: File not found: {source_file}")
         return
-        
+
     file_size = source_path.stat().st_size
-    
+
     try:
         line_count = sum(1 for _ in open(source_file, encoding="utf-8"))
     except Exception as e:
@@ -249,12 +256,20 @@ def run_all_benchmarks(search_string: str) -> None:
     print(f"{'Algorithm':<20} {'Found':<10} {'Time (sec)':<15} {'First Position':<15}")
     print("-" * 70)
     for result in results:
-        found = "Yes" if result["result_found"] else "No" 
+        found = "Yes" if result["result_found"] else "No"
         time_sec = f"{result['average_duration_sec']:.6f}" if result["average_duration_sec"] is not None else "Error"
         first_pos = result["first_position"] if result["first_position"] else "N/A"
         print(f"{result['mode']:<20} {found:<10} {time_sec:<15} {first_pos:<15}")
 
 # === Main entry ===
 if __name__ == "__main__":
-    search_term = input("Enter search string: ").strip()  # Get search term from user
-    run_all_benchmarks(search_term)
+    try:
+        search_term = input("Enter search string: ").strip()  # Get search term from user
+        if not search_term:
+            print("ERROR: Search string cannot be empty.")
+        else:
+            run_all_benchmarks(search_term)
+    except KeyboardInterrupt:
+        print("\nOperation was interrupted by the user.")
+    except Exception as e:
+        print(f"ERROR: An unexpected error occurred: {str(e)}")
