@@ -442,3 +442,9 @@
 2025-05-19 21:37:41,505 - DEBUG - Normalized query: 'high'
 2025-05-19 21:37:41,549 - DEBUG - Re-read file for query from 127.0.0.1
 2025-05-19 21:37:41,663 - DEBUG - 2025-05-19 21:37:41 | Query: 'high' | IP: 127.0.0.1 | Duration: 162.247 ms | Found: True
+2025-05-19 21:42:17,624 - DEBUG - SSL enabled: Listening securely
+2025-05-19 21:42:17,624 - INFO - Server running on 127.0.0.1:65432 | SSL: True | REREAD_ON_QUERY: True
+2025-05-19 21:42:30,882 - INFO - Connection from 127.0.0.1:50720
+2025-05-19 21:42:30,882 - DEBUG - Normalized query: 'high'
+2025-05-19 21:42:30,905 - DEBUG - Re-read file for query from 127.0.0.1
+2025-05-19 21:42:31,031 - DEBUG - 2025-05-19 21:42:30 | Query: 'high' | IP: 127.0.0.1 | Duration: 142.840 ms | Found: True

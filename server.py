@@ -9,7 +9,7 @@ from configparser import ConfigParser
 from socketserver import ThreadingMixIn, TCPServer, BaseRequestHandler
 
 # Import your search algorithm
-from algorithms.binary_search import binary_search
+from algorithms.regex_search import regex_search
 
 # === Configuration ===
 CONFIG_PATH = Path("config.ini")
@@ -107,11 +107,11 @@ class SearchHandler(BaseRequestHandler):
                 with self.lock:
                     text = self.file_text_cache
 
-            found, _ = binary_search(
+            found, _ = regex_search(
                 text=text,
                 search_string=query,
-                case_sensitive=False,  # Optionally make this configurable
-                whole_word=False       # Optionally make this configurable
+                case_sensitive=False,
+                whole_word= True       
             )
 
             response = b"STRING EXISTS\n" if found else b"STRING NOT FOUND\n"

@@ -5,8 +5,8 @@ import configparser
 from typing import Any, Callable, Dict, Tuple, Union, List
 
 # === Import search algorithms ===
-from algorithms.binary_search import binary_search
-from algorithms.hash_table import hash_table_search
+from algorithms.regex_search import regex_search
+from algorithms.Indexed_search import indexed_search
 from algorithms.kmp import kmp_search
 from algorithms.linear_search import search_linear
 from algorithms.rabin_karp import rabin_karp
@@ -102,7 +102,7 @@ def benchmark_mode(
         print(f"Running benchmark for {mode}...")
         
         # For functions that operate on file content
-        if mode in ["binary_search", "hash_table_search", "kmp_search", "rabin_karp"]:
+        if mode in ["regex_search", "indexed_search", "kmp_search", "rabin_karp"]:
             with open(file_path, 'r', encoding="utf-8") as file:
                 file_content = file.read()
             
@@ -111,7 +111,7 @@ def benchmark_mode(
                 start = time.time()
                 
                 # Different parameter orders for different functions
-                if mode == "binary_search":
+                if mode == "regex_search":
                     result = search_func(file_content, search_string)
                 else:
                     result = search_func(file_content, search_string)
@@ -220,8 +220,8 @@ def run_all_benchmarks(search_string: str) -> None:
 
     # List of all algorithms to benchmark
     MODES = {
-        "binary_search": binary_search,
-        "hash_table_search": hash_table_search,
+        "regex_search": regex_search,
+        "indexed_search": indexed_search,
         "kmp_search": kmp_search,
         "linear_search": search_linear,
         "rabin_karp": rabin_karp
