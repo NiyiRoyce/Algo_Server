@@ -102,7 +102,7 @@ def benchmark_mode(
         print(f"Running benchmark for {mode}...")
         
         # For functions that operate on file content
-        if mode in ["regex_search", "indexed_search", "kmp_search", "rabin_karp"]:
+        if mode in ["regex_search", "indexed_search", "kmp_search", "rabin_karp", "linear_search"]:
             with open(file_path, 'r', encoding="utf-8") as file:
                 file_content = file.read()
             
@@ -110,11 +110,8 @@ def benchmark_mode(
                 cpu_start = time.process_time()
                 start = time.time()
                 
-                # Different parameter orders for different functions
-                if mode == "regex_search":
-                    result = search_func(file_content, search_string)
-                else:
-                    result = search_func(file_content, search_string)
+                # All functions use the same parameter order for consistency
+                result = search_func(file_content, search_string)
                 
                 end = time.time()
                 cpu_end = time.process_time()
@@ -141,13 +138,12 @@ def benchmark_mode(
                 cpu_durations.append(cpu_end - cpu_start)
                 final_result = result
                 
-        # For functions that operate on file paths
-        elif mode in ["linear_search", "regex_search", "grep_search", "mmap_search"]:
+        # For functions that operate on file paths directly (if any)
+        elif mode in ["grep_search", "mmap_search"]:
             for _ in range(runs):
                 cpu_start = time.process_time()
                 start = time.time()
                 
-                # All these functions use search_string, file_path order
                 result = search_func(search_string, file_path)
                 
                 end = time.time()
