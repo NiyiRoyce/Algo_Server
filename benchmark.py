@@ -76,12 +76,29 @@ def normalize_result(result: Any) -> Tuple[bool, Union[int, List[int]]]:
     return False, 0
 
 
+def read_subset_of_file(file_path: str, line_count: int) -> str:
+    """
+    Read the first `line_count` lines from the file.
+    
+    Parameters:
+        file_path (str): The path to the file to read from.
+        line_count (int): The number of lines to read from the file.
+    
+    Returns:
+        str: The content of the file up to the specified line count.
+    """
+    with open(file_path, 'r', encoding="utf-8") as file:
+        lines = [next(file) for _ in range(line_count)]
+    return ''.join(lines)
+
+
 def benchmark_mode(
     mode: str,
     search_func: Callable[[str, str], Union[bool, Tuple[bool, Union[int, List[int]]]]],
     file_path: str,
     search_string: str,
-    runs: int = 5
+    runs: int = 5,
+    line_count: int = 200000
 ) -> Dict[str, Any]:
     """
     Benchmarks a specific search function over multiple runs, profiling memory usage.
@@ -92,6 +109,7 @@ def benchmark_mode(
         file_path (str): The file path of the file to search in.
         search_string (str): The string to search for.
         runs (int): The number of benchmark runs. Defaults to 5.
+        line_count (int): The number of lines to read from the file. Defaults to 200000.
     
     Returns:
         dict: A dictionary containing the benchmark results, including:
@@ -108,8 +126,7 @@ def benchmark_mode(
     try:
         print(f"Running benchmark for {mode}...")
 
-        with open(file_path, 'r', encoding="utf-8") as file:
-            file_content = file.read()
+        file_content = read_subset_of_file(file_path, line_count)
 
         for _ in range(runs):
             cpu_start = time.process_time()
@@ -209,12 +226,16 @@ def run_all_benchmarks(search_string: str) -> None:
 
     results = []
 
-    for mode, func in MODES.items():
-        print(f"\nBenchmarking mode: {mode}")
-        result = benchmark_mode(mode, func, source_file, search_string)
-        result["file_size_bytes"] = file_size
-        result["line_count"] = line_count
-        results.append(result)
+    file_sizes_to_test = [10000, 20000, 50000, 100000, 200000]
+
+    for line_count in file_sizes_to_test:
+        print(f"\nTesting with {line_count} lines:")
+        for mode, func in MODES.items():
+            print(f"\nBenchmarking mode: {mode}")
+            result = benchmark_mode(mode, func, source_file, search_string, line_count=line_count)
+            result["file_size_bytes"] = file_size
+            result["line_count"] = line_count
+            results.append(result)
 
     with open(LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=4)
